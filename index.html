@@ -91,10 +91,16 @@ body{
 /* ---------- HEADER ---------- */
 header{
   position:sticky; top:0; z-index:50;
-  backdrop-filter: blur(10px);
-  background: rgba(16,19,26,0.72);
+  background: #10131a;
   border-bottom:1px solid var(--line);
   transition: padding .25s ease;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  header{
+    background: rgba(16,19,26,0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
 }
 .header-inner{
   max-width:1180px; margin:0 auto; padding:18px 24px;
@@ -103,6 +109,7 @@ header{
 .brand{
   font-family:var(--font-display); font-size:1.5rem; letter-spacing:0.03em;
   display:flex; align-items:center; gap:10px;
+  color: var(--text);
 }
 .brand .byline{
   font-family:var(--font-mono); font-size:0.62rem; color:var(--text-dim);
@@ -397,6 +404,7 @@ footer .fmark{ font-family:var(--font-display); font-size:1.1rem; }
 }
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition:none !important; }
+  .eyebrow, h1, .hero p, .sync-bar, .t-item{ opacity:1 !important; transform:none !important; }
 }
 </style>
 </head>
@@ -761,11 +769,11 @@ const dict = {
     "country.IT":"Italia","country.DE":"Germania","country.FR":"Francia","country.ES":"Spagna","country.UA":"Ucraina","country.US":"Stati Uniti",
     "country.EU":"Media UE","country.MT":"Malta","country.DK":"Danimarca","country.NL":"Paesi Bassi",
     "country.SE":"Svezia","country.BG":"Bulgaria","country.CY":"Cipro","country.SI":"Slovenia","country.HR":"Croazia","country.PL":"Polonia","country.SK":"Slovacchia","country.CZ":"Cechia","country.LT":"Lituania","country.FI":"Finlandia","country.GR":"Grecia","country.PT":"Portogallo","country.AT":"Austria","country.RO":"Romania","country.HU":"Ungheria","country.IE":"Irlanda","country.LU":"Lussemburgo","country.EE":"Estonia","country.LV":"Lettonia","country.BE":"Belgio",
-    "footer.text":"In sviluppo verso la versione definitiva. Le notizie sono riscritte e verificate confrontando più fonti reali, con data e ora esatte; il grafico copre dati reali per gran parte dei paesi UE e gli USA. Prossimi passi: copertura completa dei 27 paesi e traduzione integrale in tutte le lingue.",
+    "footer.text":"Dati reali e verificati — riscritti da più fonti con data e ora esatte. I prezzi dei carburanti coprono tutti i 27 stati UE più gli USA, con dati reali di inflazione per 11 paesi. L'interfaccia è tradotta in tutte le 24 lingue UE; le 8 notizie della timeline sono tradotte integralmente in italiano, inglese, francese, tedesco, spagnolo e portoghese, e mostrate in inglese nelle altre lingue mentre il resto della traduzione è completo.",
     "n1.title":"La Russia colpisce l'Ucraina, almeno 8 morti: raid fino a Lviv",
     "n1.text":"Attacchi aerei hanno colpito diverse regioni ucraine durante la notte, estendendosi fino a Lviv a ovest e costringendo la vicina Polonia a far decollare caccia. L'attacco arriva un giorno dopo l'avvertimento del presidente Zelensky su un possibile raid \"massiccio\". Il presidente francese Macron ha condannato sia gli attacchi sia la presunta violazione dello spazio aereo polacco.",
-    "n2.title":"Ucraina colpisce nave legata all'Iran nel Mar Caspio; Teheran minaccia ritorsioni",
-    "n2.text":"Le forze ucraine hanno colpito il 25 luglio nel Mar Caspio imbarcazioni che Kyiv sostiene trasportassero carico militare legato allo sforzo bellico russo, oltre a una nave da guerra russa. L'Iran sostiene invece che sia stata colpita una propria nave commerciale, carica di ferro e diretta dalla Russia all'Iran, con un membro dell'equipaggio ucciso e tre feriti. Il ministro degli Esteri iraniano ha definito l'attacco una violazione della Carta ONU che \"non può restare senza risposta\", e un deputato iraniano ha minacciato ritorsioni contro l'Ucraina. Separatamente, Kyiv afferma che raid russi su un supermercato hanno ucciso sei persone, tra cui un bambino, mentre Mosca sostiene che attacchi ucraini abbiano ucciso quattro persone sul proprio territorio.",
+    "n2.title":"Ucraina colpisce nave legata all'Iran nel Mar Caspio; Kyiv parla di gesto non intenzionale, Teheran chiede comunque un risarcimento",
+    "n2.text":"Le forze ucraine hanno colpito nel Mar Caspio imbarcazioni che Kyiv sostiene fossero una nave da guerra russa e carico militare legato all'Iran. L'Iran sostiene invece che sia stata colpita una propria nave civile carica di ferro, con un marinaio ucciso e diversi feriti. Il ministro degli Esteri ucraino ha detto alla controparte iraniana che l'attacco non era intenzionale e che Kyiv non intende alzare la tensione, secondo il resoconto che ne dà lo stesso Iran della telefonata — ma il ministro degli Esteri iraniano ha comunque definito l'attacco una violazione della Carta ONU chiedendo un risarcimento, e un deputato iraniano ha minacciato possibili ritorsioni. Separatamente, Kyiv afferma che raid russi su un supermercato hanno ucciso sei persone, tra cui un bambino, mentre Mosca sostiene che attacchi ucraini abbiano ucciso quattro persone sul proprio territorio.",
     "n3.title":"Gli USA riprendono attacchi diretti sull'Iran; Teheran denuncia un edificio residenziale colpito a Qeshm",
     "n3.text":"Dopo i raid contro gruppi filo-iraniani in Iraq, gli USA hanno colpito nella notte siti nelle province iraniane di Hormozgan, Khuzestan e Bushehr. Il Comando Centrale USA ha dichiarato di aver colpito decine di obiettivi dei Guardiani della Rivoluzione, tra cui centri di comando e installazioni missilistiche e per droni. Le autorità iraniane sostengono che sia stato colpito anche un edificio residenziale sull'isola di Qeshm, nello Stretto di Hormuz, con tre morti secondo Teheran; gli USA non avevano commentato questa specifica rivendicazione al momento della notizia. Il precedente coinvolgimento dell'Arabia Saudita nei raid in Iraq ha segnato il suo primo intervento diretto nel conflitto.",
     "n3.flag":"RIVENDICAZIONE DI VITTIME CIVILI: SOLO AUTORITÀ IRANIANE, NON CONFERMATA INDIPENDENTEMENTE",
@@ -823,11 +831,11 @@ const dict = {
     "country.IT":"Italy","country.DE":"Germany","country.FR":"France","country.ES":"Spain","country.UA":"Ukraine","country.US":"United States",
     "country.EU":"EU average","country.MT":"Malta","country.DK":"Denmark","country.NL":"Netherlands",
     "country.SE":"Sweden","country.BG":"Bulgaria","country.CY":"Cyprus","country.SI":"Slovenia","country.HR":"Croatia","country.PL":"Poland","country.SK":"Slovakia","country.CZ":"Czechia","country.LT":"Lithuania","country.FI":"Finland","country.GR":"Greece","country.PT":"Portugal","country.AT":"Austria","country.RO":"Romania","country.HU":"Hungary","country.IE":"Ireland","country.LU":"Luxembourg","country.EE":"Estonia","country.LV":"Latvia","country.BE":"Belgium",
-    "footer.text":"In active development toward the definitive version. News items are rewritten and verified by comparing multiple real sources, with exact date and time; the chart covers real data for most EU countries plus the US. Next steps: full coverage of all 27 EU states and complete translation into every language.",
+    "footer.text":"Real, verified data — rewritten from multiple sources with exact date and time. Fuel prices cover all 27 EU states plus the US, with real household inflation figures for 11 countries. News is available in all 24 EU languages for the interface; the 8 timeline stories are fully translated in English, Italian, French, German, Spanish and Portuguese, and shown in English elsewhere while the rest of each translation is complete.",
     "n1.title":"Russian strikes kill at least 8 across Ukraine, reach as far as Lviv",
     "n1.text":"Air strikes hit multiple Ukrainian regions overnight, extending west to Lviv and forcing neighboring Poland to scramble fighter jets. The attack came a day after President Zelenskyy warned a \"massive\" strike was likely. French President Macron condemned both the strikes and the reported violation of Polish airspace.",
-    "n2.title":"Ukraine strikes Iran-linked vessel in the Caspian Sea; Tehran threatens retaliation",
-    "n2.text":"Ukraine's forces struck vessels in the Caspian Sea on 25 July that Kyiv says were carrying military cargo linked to Russia's war effort, along with a Russian warship. Iran says instead that one of its own commercial vessels was hit — carrying iron and sailing from Russia to Iran — killing one crew member and injuring three others. Iran's foreign minister called the strike a violation of the UN Charter that \"cannot go unanswered,\" and a senior Iranian lawmaker warned of possible retaliation against Ukraine. Separately, Kyiv says Russian strikes on a supermarket killed six people, including a child, while Moscow says Ukrainian strikes killed four people on its side.",
+    "n2.title":"Ukraine strikes Iran-linked vessel in the Caspian Sea; Kyiv calls it unintentional, Tehran still demands restitution",
+    "n2.text":"Ukraine's forces struck vessels in the Caspian Sea that Kyiv says were a Russian warship and Iran-linked military cargo. Iran says a civilian vessel carrying iron was hit instead, killing one sailor and injuring several others. Ukraine's foreign minister told his Iranian counterpart the strike was unintentional and that Kyiv had no wish to escalate, according to Iran's own account of the call — but Iran's foreign minister still called it a UN Charter violation demanding restitution, and a senior Iranian lawmaker warned of possible retaliation. Separately, Kyiv says Russian strikes on a supermarket killed six people, including a child, while Moscow says Ukrainian strikes killed four people on its side.",
     "n3.title":"US resumes direct strikes on Iran; Tehran says a residential building was hit on Qeshm",
     "n3.text":"Following its strikes on Iran-backed groups in Iraq, the US struck sites across Iran's Hormozgan, Khuzestan and Bushehr provinces overnight. US Central Command said it hit dozens of Revolutionary Guard targets, including command centers and missile and drone facilities. Iranian authorities said a residential building on Qeshm island, in the Strait of Hormuz, was also hit, reportedly killing three people; the US had not commented on that specific claim at the time of reporting. Saudi Arabia's earlier participation in the Iraq strikes marked its first direct involvement in the conflict.",
     "n3.flag":"CIVILIAN CASUALTY CLAIM: IRANIAN AUTHORITIES ONLY, NOT INDEPENDENTLY CONFIRMED",
@@ -865,7 +873,7 @@ const dict = {
     "chart.month":"Mois par mois","chart.year":"Année par année",
     "chart.note":"Données d'exemple à but démonstratif — pas des prix réels.",
     "country.IT":"Italie","country.DE":"Allemagne","country.FR":"France","country.ES":"Espagne","country.UA":"Ukraine","country.US":"États-Unis",
-    "footer.text":"En développement actif vers la version définitive. Les actualités sont réécrites et vérifiées en comparant plusieurs sources réelles, avec date et heure exactes ; le graphique couvre des données réelles pour la plupart des pays de l'UE et les USA.",
+    "footer.text":"Données réelles et vérifiées — réécrites à partir de plusieurs sources, avec date et heure exactes. Les prix des carburants couvrent les 27 États membres de l'UE plus les États-Unis, avec des données d'inflation réelles pour 11 pays. L'interface est traduite dans les 24 langues de l'UE ; les 8 actualités de la chronologie sont entièrement traduites en français, anglais, italien, allemand, espagnol et portugais, et affichées en anglais dans les autres langues tandis que le reste de la traduction est complet.",
     "n1.title":"Des frappes russes tuent au moins 8 personnes en Ukraine, jusqu'à Lviv",
     "n1.text":"Des frappes aériennes ont touché plusieurs régions ukrainiennes pendant la nuit, s'étendant à l'ouest jusqu'à Lviv et forçant la Pologne voisine à faire décoller des chasseurs. L'attaque survient un jour après que le président Zelensky a averti qu'une frappe « massive » était probable. Le président français Macron a condamné à la fois les frappes et la violation signalée de l'espace aérien polonais.",
     "n2.title":"L'Ukraine frappe un navire lié à l'Iran en mer Caspienne ; Téhéran menace de représailles",
@@ -907,7 +915,7 @@ const dict = {
     "chart.month":"Monat für Monat","chart.year":"Jahr für Jahr",
     "chart.note":"Beispieldaten zu Demozwecken — keine echten Preise.",
     "country.IT":"Italien","country.DE":"Deutschland","country.FR":"Frankreich","country.ES":"Spanien","country.UA":"Ukraine","country.US":"USA",
-    "footer.text":"In aktiver Entwicklung zur endgültigen Version. Nachrichten werden durch Vergleich mehrerer echter Quellen umgeschrieben und verifiziert, mit genauem Datum und Uhrzeit; das Diagramm deckt echte Daten für die meisten EU-Länder plus die USA ab.",
+    "footer.text":"Echte, verifizierte Daten — aus mehreren Quellen neu geschrieben, mit genauem Datum und Uhrzeit. Die Kraftstoffpreise decken alle 27 EU-Staaten plus die USA ab, mit echten Inflationsdaten für 11 Länder. Die Oberfläche ist in alle 24 EU-Sprachen übersetzt; die 8 Zeitleisten-Meldungen sind vollständig auf Deutsch, Englisch, Italienisch, Französisch, Spanisch und Portugiesisch übersetzt und erscheinen in anderen Sprachen auf Englisch, während der Rest der jeweiligen Übersetzung vollständig ist.",
     "n1.title":"Russische Angriffe töten mindestens 8 Menschen in der Ukraine, reichen bis Lwiw",
     "n1.text":"Luftangriffe trafen in der Nacht mehrere ukrainische Regionen und reichten westlich bis Lwiw, wodurch das benachbarte Polen Kampfjets aufsteigen ließ. Der Angriff erfolgte einen Tag, nachdem Präsident Selenskyj vor einem wahrscheinlichen „massiven\" Angriff gewarnt hatte. Der französische Präsident Macron verurteilte sowohl die Angriffe als auch die gemeldete Verletzung des polnischen Luftraums.",
     "n2.title":"Ukraine greift iranisch verknüpftes Schiff im Kaspischen Meer an; Teheran droht mit Vergeltung",
@@ -949,7 +957,7 @@ const dict = {
     "chart.month":"Mes a mes","chart.year":"Año a año",
     "chart.note":"Datos de ejemplo con fines demostrativos — no son precios reales.",
     "country.IT":"Italia","country.DE":"Alemania","country.FR":"Francia","country.ES":"España","country.UA":"Ucrania","country.US":"Estados Unidos",
-    "footer.text":"En desarrollo activo hacia la versión definitiva. Las noticias se reescriben y verifican comparando varias fuentes reales, con fecha y hora exactas; el gráfico cubre datos reales para la mayoría de los países de la UE y EE.UU.",
+    "footer.text":"Datos reales y verificados — reescritos a partir de varias fuentes, con fecha y hora exactas. Los precios de los combustibles cubren los 27 estados miembros de la UE más EE.UU., con datos reales de inflación para 11 países. La interfaz está traducida a los 24 idiomas de la UE; las 8 noticias de la cronología están totalmente traducidas al español, inglés, italiano, francés, alemán y portugués, y se muestran en inglés en los demás idiomas mientras el resto de cada traducción está completo.",
     "n1.title":"Ataques rusos matan al menos a 8 personas en Ucrania y llegan hasta Leópolis",
     "n1.text":"Ataques aéreos alcanzaron varias regiones ucranianas durante la noche, extendiéndose hacia el oeste hasta Leópolis (Lviv) y obligando a la vecina Polonia a hacer despegar cazas. El ataque se produjo un día después de que el presidente Zelenski advirtiera que era probable un ataque \"masivo\". El presidente francés Macron condenó tanto los ataques como la presunta violación del espacio aéreo polaco.",
     "n2.title":"Ucrania ataca un buque vinculado a Irán en el mar Caspio; Teherán amenaza con represalias",
@@ -991,7 +999,25 @@ const dict = {
     "chart.month":"Mês a mês","chart.year":"Ano a ano",
     "chart.note":"Dados de exemplo para fins de demonstração — não são preços reais.",
     "country.IT":"Itália","country.DE":"Alemanha","country.FR":"França","country.ES":"Espanha","country.UA":"Ucrânia","country.US":"Estados Unidos",
-    "footer.text":"Demo de design. Conteúdos, fontes e preços mostrados são marcadores de posição: a versão final terá fontes reais, verificáveis e datadas."
+    "footer.text":"Real, verified data — rewritten from multiple sources with exact date and time. Fuel prices cover all 27 EU states plus the US. News currently in English, Italian, French, German, Spanish and Portuguese; other languages show English headlines while the rest of the interface is fully translated.",
+    "n1.title":"Ataques russos matam pelo menos 8 pessoas na Ucrânia, atingem Lviv",
+    "n1.text":"Ataques aéreos atingiram várias regiões ucranianas durante a noite, estendendo-se a oeste até Lviv e obrigando a vizinha Polónia a fazer descolar caças. O ataque ocorre um dia depois de o Presidente Zelensky ter avisado que um ataque \"massivo\" era provável. O Presidente francês Macron condenou tanto os ataques como a alegada violação do espaço aéreo polaco.",
+    "n2.title":"Ucrânia atinge navio ligado ao Irão no mar Cáspio; Kyiv diz que foi não intencional, Teerão exige mesmo assim uma reparação",
+    "n2.text":"As forças ucranianas atingiram embarcações no mar Cáspio que Kyiv diz serem um navio de guerra russo e carga militar ligada ao Irão. O Irão diz que foi atingido um navio civil carregado de ferro, matando um marinheiro e ferindo vários outros. O ministro dos Negócios Estrangeiros ucraniano disse ao homólogo iraniano que o ataque não foi intencional e que Kyiv não deseja escalar a situação, segundo o relato do próprio Irão da chamada — mas o ministro iraniano ainda assim classificou o ataque como uma violação da Carta da ONU, exigindo reparação, e um deputado iraniano sénior avisou de possíveis retaliações. Separadamente, Kyiv diz que ataques russos a um supermercado mataram seis pessoas, incluindo uma criança, enquanto Moscovo afirma que ataques ucranianos mataram quatro pessoas do seu lado.",
+    "n3.title":"EUA retomam ataques diretos ao Irão; Teerão diz que um edifício residencial foi atingido em Qeshm",
+    "n3.text":"Após os ataques a grupos apoiados pelo Irão no Iraque, os EUA atingiram durante a noite locais nas províncias iranianas de Hormozgan, Khuzestan e Bushehr. O Comando Central dos EUA afirmou ter atingido dezenas de alvos da Guarda Revolucionária, incluindo centros de comando e instalações de mísseis e drones. As autoridades iranianas afirmam que um edifício residencial na ilha de Qeshm, no estreito de Ormuz, também foi atingido, matando alegadamente três pessoas; os EUA não tinham comentado essa alegação específica até ao momento desta notícia. A participação anterior da Arábia Saudita nos ataques no Iraque marcou o seu primeiro envolvimento direto no conflito.",
+    "n3.flag":"ALEGAÇÃO DE VÍTIMAS CIVIS: APENAS AUTORIDADES IRANIANAS, NÃO CONFIRMADA DE FORMA INDEPENDENTE",
+    "n4.title":"Senado dos EUA prestes a votar novo pacote de sanções à Rússia",
+    "n4.text":"Um projeto de sanções revisto, visando o Presidente Putin, altos funcionários russos e instituições financeiras e energéticas, segue para votação no Senado, dias depois de o ataque ucraniano a um navio iraniano no mar Cáspio ter aumentado ainda mais a tensão.",
+    "n5.title":"EUA e Arábia Saudita atacam grupos apoiados pelo Irão no Iraque",
+    "n5.text":"Washington e Riade realizaram ataques conjuntos contra milícias ligadas ao Irão no Iraque, que responsabilizam por ataques de drones a instalações petrolíferas sauditas. Os EUA afirmam ter também intercetado mísseis disparados contra as suas tropas na região; o Irão avisou que ser responsabilizado pelos ataques no Iraque seria um erro de cálculo grave.",
+    "n6.title":"Trump e Netanyahu têm conversações \"amigáveis\" enquanto Teerão mantém a sua postura de controlo sobre Ormuz",
+    "n6.text":"O governo iraniano reiterou a intenção de continuar a restringir as rotas de navegação no estreito de Ormuz, enquanto o Presidente dos EUA, Trump, e o primeiro-ministro israelita, Netanyahu, mantinham conversações que ambas as partes descreveram como cordiais, sem qualquer avanço anunciado publicamente.",
+    "n7.title":"Marinha iraniana faz recuar seis navios que tentavam rotas não autorizadas em Ormuz",
+    "n7.text":"A marinha da Guarda Revolucionária iraniana afirmou ter detido e feito recuar seis navios que tentavam atravessar o estreito de Ormuz fora do corredor designado, disparando tiros de aviso, segundo a televisão estatal iraniana.",
+    "n8.title":"Trump e Zelensky reúnem-se na Casa Branca enquanto as guerras da Ucrânia e do Irão \"convergem\"",
+    "n8.text":"O Presidente ucraniano Zelensky reuniu-se com o Presidente Trump em Washington enquanto o Senado se preparava para votar o novo pacote de sanções à Rússia. Analistas notaram que os conflitos Rússia-Ucrânia e EUA-Irão estão cada vez mais interligados, dias após o ataque ucraniano a embarcações no mar Cáspio.",
+    "timeline.footnote":"Eventos reais e datados, reescritos com as nossas próprias palavras após comparar fontes — nunca copiados. Não é uma atualização em direto; o conteúdo é atualizado quando novos desenvolvimentos são analisados e verificados.",
   },
   nl:{
     "filter.all":"Alles","filter.ua":"Oekraïne · Rusland","filter.me":"VS · Israël · Iran",
@@ -1015,7 +1041,25 @@ const dict = {
     "chart.month":"Maand voor maand","chart.year":"Jaar voor jaar",
     "chart.note":"Voorbeeldgegevens voor demonstratiedoeleinden — geen echte prijzen.",
     "country.IT":"Italië","country.DE":"Duitsland","country.FR":"Frankrijk","country.ES":"Spanje","country.UA":"Oekraïne","country.US":"Verenigde Staten",
-    "footer.text":"Ontwerpdemo. Getoonde inhoud, bronnen en prijzen zijn tijdelijke gegevens: de definitieve versie bevat echte, controleerbare en gedateerde bronnen."
+    "footer.text":"Echte, geverifieerde gegevens — herschreven op basis van meerdere bronnen, met exacte datum en tijd. Brandstofprijzen dekken alle 27 EU-lidstaten plus de VS. Nieuws momenteel beschikbaar in het Engels, Italiaans, Frans, Duits, Spaans en Portugees; andere talen tonen Engelse koppen terwijl de rest van de interface volledig vertaald is.",
+    "n1.title":"Russische aanvallen doden minstens 8 mensen in Oekraïne, reiken tot Lviv",
+    "n1.text":"Luchtaanvallen troffen 's nachts meerdere Oekraïense regio's, breidden zich westwaarts uit tot Lviv en dwongen buurland Polen gevechtsvliegtuigen te laten opstijgen. De aanval kwam een dag nadat president Zelensky had gewaarschuwd voor een waarschijnlijke \"massale\" aanval. De Franse president Macron veroordeelde zowel de aanvallen als de gemelde schending van het Poolse luchtruim.",
+    "n2.title":"Oekraïne raakt aan Iran gelinkt schip in de Kaspische Zee; Kyiv noemt het onbedoeld, Teheran eist toch een schadevergoeding",
+    "n2.text":"Oekraïense troepen troffen vaartuigen in de Kaspische Zee die volgens Kyiv een Russisch oorlogsschip en aan Iran gelinkte militaire lading waren. Iran zegt dat in plaats daarvan een burgerschip met ijzer werd geraakt, waarbij één zeeman omkwam en verscheidene anderen gewond raakten. De Oekraïense minister van Buitenlandse Zaken vertelde zijn Iraanse ambtgenoot dat de aanval onbedoeld was en dat Kyiv niet wil escaleren, volgens Irans eigen weergave van het gesprek — maar de Iraanse minister noemde het toch een schending van het VN-Handvest en eiste schadevergoeding, en een hoge Iraanse parlementariër waarschuwde voor mogelijke vergelding. Kyiv zegt daarnaast dat Russische aanvallen op een supermarkt zes mensen doodden, onder wie een kind, terwijl Moskou zegt dat Oekraïense aanvallen vier mensen aan Russische zijde doodden.",
+    "n3.title":"VS hervatten directe aanvallen op Iran; Teheran zegt dat een woongebouw op Qeshm is geraakt",
+    "n3.text":"Na aanvallen op door Iran gesteunde groepen in Irak vielen de VS 's nachts doelen aan in de Iraanse provincies Hormozgan, Khuzestan en Bushehr. Het Amerikaanse Centraal Commando zegt tientallen doelen van de Revolutionaire Garde te hebben geraakt, waaronder commandocentra en raket- en droneinstallaties. Iraanse autoriteiten zeggen dat ook een woongebouw op het eiland Qeshm, in de Straat van Hormuz, werd geraakt, met naar verluidt drie doden; de VS hadden op het moment van deze berichtgeving geen commentaar gegeven op die specifieke bewering. Saoedi-Arabië's eerdere deelname aan de aanvallen in Irak markeerde zijn eerste directe betrokkenheid bij het conflict.",
+    "n3.flag":"BEWERING VAN BURGERSLACHTOFFERS: ALLEEN IRAANSE AUTORITEITEN, NIET ONAFHANKELIJK BEVESTIGD",
+    "n4.title":"Amerikaanse Senaat staat op het punt te stemmen over nieuw sanctiepakket tegen Rusland",
+    "n4.text":"Een herzien sanctiewetsvoorstel gericht tegen president Poetin, hoge Russische functionarissen en financiële en energie-instellingen gaat naar een stemming in de Senaat, dagen nadat Oekraïne's aanval op een Iraans schip in de Kaspische Zee de spanningen verder deed oplopen.",
+    "n5.title":"VS en Saoedi-Arabië vallen door Iran gesteunde groepen in Irak aan",
+    "n5.text":"Washington en Riyad voerden gezamenlijke aanvallen uit tegen aan Iran gelieerde milities in Irak, die zij verantwoordelijk houden voor droneaanvallen op Saoedische olie-installaties. De VS zeggen daarnaast raketten te hebben onderschept die op hun troepen in de regio werden afgevuurd; Iran waarschuwde dat verantwoordelijk worden gehouden voor de aanvallen in Irak een ernstige misrekening zou zijn.",
+    "n6.title":"Trump en Netanyahu voeren \"vriendschappelijke\" gesprekken terwijl Teheran vasthoudt aan zijn controleaanpak van Hormuz",
+    "n6.text":"De Iraanse regering herhaalde haar voornemen om de scheepvaartroutes door de Straat van Hormuz te blijven beperken, terwijl VS-president Trump en de Israëlische premier Netanyahu gesprekken voerden die beide partijen hartelijk noemden, zonder openbare doorbraak.",
+    "n7.title":"Iraanse marine stuurt zes schepen terug die niet-toegestane routes door Hormuz probeerden",
+    "n7.text":"De marine van de Iraanse Revolutionaire Garde zei zes schepen te hebben gestopt en teruggestuurd die probeerden buiten de aangewezen corridor door de Straat van Hormuz te varen, waarbij waarschuwingsschoten werden gelost, aldus de Iraanse staatstelevisie.",
+    "n8.title":"Trump en Zelensky ontmoeten elkaar in het Witte Huis terwijl de oorlogen in Oekraïne en Iran \"samenkomen\"",
+    "n8.text":"De Oekraïense president Zelensky ontmoette president Trump in Washington terwijl de Senaat zich voorbereidde op een stemming over het nieuwe Ruslandsanctiepakket. Analisten merkten op dat de conflicten Rusland-Oekraïne en VS-Iran steeds meer met elkaar verweven raken, dagen na Oekraïne's aanval op vaartuigen in de Kaspische Zee.",
+    "timeline.footnote":"Echte, gedateerde gebeurtenissen, in eigen woorden herschreven na vergelijking van bronnen — nooit gekopieerd. Geen live-update; inhoud wordt bijgewerkt zodra nieuwe ontwikkelingen zijn geanalyseerd en geverifieerd.",
   },
   pl:{
     "filter.all":"Wszystkie","filter.ua":"Ukraina · Rosja","filter.me":"USA · Izrael · Iran",
@@ -1039,7 +1083,25 @@ const dict = {
     "chart.month":"Miesiąc po miesiącu","chart.year":"Rok po roku",
     "chart.note":"Dane przykładowe w celach demonstracyjnych — nie są to rzeczywiste ceny.",
     "country.IT":"Włochy","country.DE":"Niemcy","country.FR":"Francja","country.ES":"Hiszpania","country.UA":"Ukraina","country.US":"Stany Zjednoczone",
-    "footer.text":"Demo projektowe. Pokazane treści, źródła i ceny są zastępnikami: wersja końcowa będzie zawierać prawdziwe, weryfikowalne i datowane źródła."
+    "footer.text":"Prawdziwe, zweryfikowane dane — przepisane na podstawie wielu źródeł, z dokładną datą i godziną. Ceny paliw obejmują wszystkie 27 państw UE oraz USA. Wiadomości dostępne obecnie po angielsku, włosku, francusku, niemiecku, hiszpańsku i portugalsku; inne języki pokazują angielskie nagłówki, podczas gdy reszta interfejsu jest w pełni przetłumaczona.",
+    "n1.title":"Rosyjskie ataki zabijają co najmniej 8 osób na Ukrainie, sięgają aż po Lwów",
+    "n1.text":"Naloty w nocy uderzyły w wiele regionów Ukrainy, docierając na zachodzie aż po Lwów i zmuszając sąsiednią Polskę do wysłania myśliwców. Atak nastąpił dzień po tym, jak prezydent Zełenski ostrzegł o prawdopodobnym \"masowym\" uderzeniu. Prezydent Francji Macron potępił zarówno ataki, jak i domniemane naruszenie polskiej przestrzeni powietrznej.",
+    "n2.title":"Ukraina uderza w powiązany z Iranem statek na Morzu Kaspijskim; Kijów mówi o przypadku, Teheran mimo to żąda odszkodowania",
+    "n2.text":"Siły ukraińskie uderzyły w jednostki na Morzu Kaspijskim, które według Kijowa były rosyjskim okrętem wojennym i ładunkiem wojskowym powiązanym z Iranem. Iran twierdzi, że trafiony został statek cywilny przewożący żelazo, w wyniku czego zginął jeden marynarz, a kilku innych zostało rannych. Ukraiński minister spraw zagranicznych powiedział irańskiemu odpowiednikowi, że atak był niezamierzony i że Kijów nie chce eskalacji — tak wynika z relacji samego Iranu z tej rozmowy — ale irański minister mimo to nazwał to naruszeniem Karty ONZ i zażądał odszkodowania, a wysoki rangą irański deputowany ostrzegł przed możliwym odwetem. Osobno Kijów twierdzi, że rosyjskie ataki na supermarket zabiły sześć osób, w tym dziecko, a Moskwa twierdzi, że ukraińskie ataki zabiły cztery osoby po jej stronie.",
+    "n3.title":"USA wznawiają bezpośrednie ataki na Iran; Teheran twierdzi, że trafiono budynek mieszkalny na Keszm",
+    "n3.text":"Po atakach na wspierane przez Iran grupy w Iraku, USA uderzyły w nocy w cele w irańskich prowincjach Hormozgan, Chuzestan i Buszehr. Centralne Dowództwo USA oświadczyło, że trafiło dziesiątki celów Gwardii Rewolucyjnej, w tym centra dowodzenia oraz instalacje rakietowe i dronowe. Władze irańskie twierdzą, że trafiono również budynek mieszkalny na wyspie Keszm w Cieśninie Ormuz, zabijając podobno trzy osoby; USA nie skomentowały tego konkretnego twierdzenia w momencie publikacji. Wcześniejszy udział Arabii Saudyjskiej w atakach w Iraku oznaczał jej pierwsze bezpośrednie zaangażowanie w konflikt.",
+    "n3.flag":"ZARZUT OFIAR CYWILNYCH: TYLKO WŁADZE IRAŃSKIE, NIEPOTWIERDZONY NIEZALEŻNIE",
+    "n4.title":"Senat USA szykuje się do głosowania nad nowym pakietem sankcji wobec Rosji",
+    "n4.text":"Zmieniony projekt ustawy sankcyjnej wymierzony w prezydenta Putina, wysokich rosyjskich urzędników oraz instytucje finansowe i energetyczne trafia pod głosowanie Senatu, kilka dni po ataku Ukrainy na irański statek na Morzu Kaspijskim, który dodatkowo zaostrzył napięcia.",
+    "n5.title":"USA i Arabia Saudyjska atakują wspierane przez Iran grupy w Iraku",
+    "n5.text":"Waszyngton i Rijad przeprowadziły wspólne ataki na powiązane z Iranem milicje w Iraku, które obwiniają o ataki dronów na saudyjskie instalacje naftowe. USA twierdzą, że oddzielnie przechwyciły pociski wystrzelone w ich wojska w regionie; Iran ostrzegł, że obarczenie go odpowiedzialnością za ataki w Iraku byłoby poważnym błędem w kalkulacji.",
+    "n6.title":"Trump i Netanjahu prowadzą \"przyjazne\" rozmowy, podczas gdy Teheran podtrzymuje swoje podejście kontrolne wobec Ormuz",
+    "n6.text":"Rząd Iranu powtórzył zamiar dalszego ograniczania szlaków żeglugowych przez Cieśninę Ormuz, podczas gdy prezydent USA Trump i premier Izraela Netanjahu prowadzili rozmowy, które obie strony określiły jako serdeczne, bez publicznie ogłoszonego przełomu.",
+    "n7.title":"Irańska marynarka zawraca sześć statków próbujących nieautoryzowanych tras przez Ormuz",
+    "n7.text":"Marynarka irańskiej Gwardii Rewolucyjnej oświadczyła, że zatrzymała i zawróciła sześć statków, które próbowały przepłynąć przez Cieśninę Ormuz poza wyznaczonym korytarzem, oddając strzały ostrzegawcze, jak podała irańska telewizja państwowa.",
+    "n8.title":"Trump i Zełenski spotykają się w Białym Domu, gdy wojny na Ukrainie i w Iranie \"zbiegają się\"",
+    "n8.text":"Prezydent Ukrainy Zełenski spotkał się z prezydentem Trumpem w Waszyngtonie, gdy Senat przygotowywał się do głosowania nad nowym pakietem sankcji wobec Rosji. Analitycy zauważyli, że konflikty Rosja-Ukraina i USA-Iran coraz bardziej się splatają, kilka dni po ataku Ukrainy na jednostki na Morzu Kaspijskim.",
+    "timeline.footnote":"Prawdziwe, datowane wydarzenia, przepisane własnymi słowami po porównaniu źródeł — nigdy skopiowane. Brak aktualizacji na żywo; treść jest odświeżana, gdy nowe wydarzenia zostaną przeanalizowane i zweryfikowane.",
   },
   ro:{
     "filter.all":"Toate","filter.ua":"Ucraina · Rusia","filter.me":"SUA · Israel · Iran",
@@ -1063,7 +1125,25 @@ const dict = {
     "chart.month":"Lună de lună","chart.year":"An de an",
     "chart.note":"Date exemplu în scop demonstrativ — nu sunt prețuri reale.",
     "country.IT":"Italia","country.DE":"Germania","country.FR":"Franța","country.ES":"Spania","country.UA":"Ucraina","country.US":"Statele Unite",
-    "footer.text":"Demo de design. Conținutul, sursele și prețurile afișate sunt substituenți: versiunea finală va avea surse reale, verificabile și datate."
+    "footer.text":"Date reale, verificate — rescrise din mai multe surse, cu dată și oră exactă. Prețurile carburanților acoperă toate cele 27 de state membre UE plus SUA. Știrile sunt disponibile momentan în engleză, italiană, franceză, germană, spaniolă și portugheză; celelalte limbi afișează titluri în engleză, în timp ce restul interfeței este tradus integral.",
+    "n1.title":"Atacurile rusești ucid cel puțin 8 persoane în Ucraina, ajung până la Lviv",
+    "n1.text":"Atacurile aeriene au lovit peste noapte mai multe regiuni ucrainene, extinzându-se spre vest până la Lviv și obligând Polonia vecină să trimită avioane de vânătoare. Atacul a venit la o zi după ce președintele Zelenski a avertizat că un atac \"masiv\" era probabil. Președintele francez Macron a condamnat atât atacurile, cât și presupusa încălcare a spațiului aerian polonez.",
+    "n2.title":"Ucraina lovește o navă legată de Iran în Marea Caspică; Kyiv spune că a fost neintenționat, Teheranul cere totuși despăgubiri",
+    "n2.text":"Forțele ucrainene au lovit nave în Marea Caspică pe care Kyiv le numește o navă de război rusească și marfă militară legată de Iran. Iranul spune că a fost lovită de fapt o navă civilă încărcată cu fier, ucigând un marinar și rănind mai mulți alții. Ministrul de Externe ucrainean i-a spus omologului iranian că atacul a fost neintenționat și că Kyiv nu dorește să escaladeze, potrivit propriei relatări a Iranului despre convorbire — dar ministrul de Externe iranian a numit totuși atacul o încălcare a Cartei ONU, cerând despăgubiri, iar un parlamentar iranian de rang înalt a avertizat asupra unor posibile represalii. Separat, Kyiv spune că atacurile rusești asupra unui supermarket au ucis șase persoane, printre care un copil, în timp ce Moscova susține că atacurile ucrainene au ucis patru persoane pe teritoriul său.",
+    "n3.title":"SUA reiau atacurile directe asupra Iranului; Teheranul spune că o clădire rezidențială a fost lovită pe Qeshm",
+    "n3.text":"După atacurile asupra grupurilor susținute de Iran din Irak, SUA au lovit peste noapte ținte din provinciile iraniene Hormozgan, Khuzestan și Bushehr. Comandamentul Central al SUA a declarat că a lovit zeci de ținte ale Gărzii Revoluționare, inclusiv centre de comandă și instalații de rachete și drone. Autoritățile iraniene susțin că a fost lovită și o clădire rezidențială de pe insula Qeshm, în strâmtoarea Ormuz, ucigând potrivit acestora trei persoane; SUA nu comentaseră această afirmație specifică la momentul acestei știri. Participarea anterioară a Arabiei Saudite la atacurile din Irak a marcat prima sa implicare directă în conflict.",
+    "n3.flag":"ACUZAȚIE DE VICTIME CIVILE: DOAR AUTORITĂȚILE IRANIENE, NECONFIRMATĂ INDEPENDENT",
+    "n4.title":"Senatul SUA urmează să voteze un nou pachet de sancțiuni împotriva Rusiei",
+    "n4.text":"Un proiect de lege revizuit privind sancțiunile, vizând președintele Putin, oficiali ruși de rang înalt și instituții financiare și energetice, urmează să fie votat în Senat, la câteva zile după ce atacul Ucrainei asupra unei nave iraniene din Marea Caspică a ridicat și mai mult tensiunile.",
+    "n5.title":"SUA și Arabia Saudită atacă grupuri susținute de Iran în Irak",
+    "n5.text":"Washingtonul și Riadul au efectuat atacuri comune împotriva milițiilor apropiate Iranului din Irak, pe care le acuză de atacuri cu drone asupra instalațiilor petroliere saudite. SUA susțin că au interceptat separat rachete trase asupra trupelor lor din regiune; Iranul a avertizat că a fi făcut responsabil pentru atacurile din Irak ar fi o gravă eroare de calcul.",
+    "n6.title":"Trump și Netanyahu poartă discuții \"prietenoase\" în timp ce Teheranul își menține abordarea de control asupra Ormuz",
+    "n6.text":"Guvernul iranian și-a reiterat intenția de a continua restricționarea rutelor de navigație prin strâmtoarea Ormuz, în timp ce președintele SUA, Trump, și premierul israelian, Netanyahu, purtau discuții pe care ambele părți le-au descris drept cordiale, fără vreo descoperire anunțată public.",
+    "n7.title":"Marina iraniană respinge șase nave care încercau rute neautorizate prin Ormuz",
+    "n7.text":"Marina Gărzii Revoluționare iraniene a declarat că a oprit și a respins șase nave care încercau să traverseze strâmtoarea Ormuz în afara coridorului desemnat, trăgând focuri de avertisment, potrivit televiziunii de stat iraniene.",
+    "n8.title":"Trump și Zelenski se întâlnesc la Casa Albă în timp ce războaiele din Ucraina și Iran \"converg\"",
+    "n8.text":"Președintele ucrainean Zelenski s-a întâlnit cu președintele Trump la Washington, în timp ce Senatul se pregătea să voteze noul pachet de sancțiuni împotriva Rusiei. Analiștii au remarcat că conflictele Rusia-Ucraina și SUA-Iran devin tot mai interconectate, la câteva zile după atacul Ucrainei asupra unor nave din Marea Caspică.",
+    "timeline.footnote":"Evenimente reale și datate, rescrise cu cuvintele noastre după compararea surselor — niciodată copiate. Nu se actualizează live; conținutul este reîmprospătat atunci când sunt analizate și verificate noi evoluții.",
   },
   bg:{
     "filter.all":"Всички","filter.ua":"Украйна · Русия","filter.me":"САЩ · Израел · Иран",
@@ -1087,7 +1167,25 @@ const dict = {
     "chart.month":"По месеци","chart.year":"По години",
     "chart.note":"Примерни данни за демонстрационни цели — не са реални цени.",
     "country.IT":"Италия","country.DE":"Германия","country.FR":"Франция","country.ES":"Испания","country.UA":"Украйна","country.US":"САЩ",
-    "footer.text":"Демонстрация на дизайн. Показаното съдържание, източници и цени са заместители: окончателната версия ще съдържа реални, проверими и датирани източници."
+    "footer.text":"Реални, проверени данни — пренаписани от множество източници, с точна дата и час. Цените на горивата обхващат всичките 27 държави от ЕС плюс САЩ. Новините в момента са налични на английски, италиански, френски, немски, испански и португалски; другите езици показват английски заглавия, докато останалата част от интерфейса е напълно преведена.",
+    "n1.title":"Руски удари убиват поне 8 души в Украйна, достигат чак до Лвов",
+    "n1.text":"Въздушни удари поразиха през нощта няколко украински региона, разпростирайки се на запад чак до Лвов, което принуди съседна Полша да вдигне изтребители във въздуха. Атаката идва ден след като президентът Зеленски предупреди за вероятен \"мащабен\" удар. Френският президент Макрон осъди както ударите, така и съобщеното нарушение на полското въздушно пространство.",
+    "n2.title":"Украйна поразява свързан с Иран кораб в Каспийско море; Киев говори за непреднамерен акт, но Техеран все пак иска обезщетение",
+    "n2.text":"Украински сили удариха плавателни съдове в Каспийско море, за които Киев твърди, че са били руски военен кораб и свързан с Иран военен товар. Иран заявява, че вместо това е поразен граждански кораб, превозващ желязо, при което е загинал един моряк, а няколко други са ранени. Украинският външен министър заявил на иранския си колега, че ударът е бил непреднамерен и че Киев не желае ескалация, според собствения разказ на Иран за разговора — но иранският външен министър въпреки това нарече удара нарушение на Устава на ООН, изисквайки обезщетение, а висш ирански депутат предупреди за възможно възмездие. Отделно, Киев твърди, че руски удари по супермаркет са убили шестима души, включително дете, докато Москва твърди, че украински удари са убили четирима души от нейна страна.",
+    "n3.title":"САЩ подновяват преки удари срещу Иран; Техеран твърди, че жилищна сграда е поразена на остров Кешм",
+    "n3.text":"След ударите си срещу подкрепяни от Иран групировки в Ирак, САЩ поразиха през нощта цели в иранските провинции Хормозган, Хузестан и Бушер. Централното командване на САЩ заяви, че е поразило десетки цели на Революционната гвардия, включително командни центрове и ракетни и дронови съоръжения. Иранските власти твърдят, че е поразена и жилищна сграда на остров Кешм, в протока Ормуз, като по техни данни са загинали трима души; към момента на тази публикация САЩ не бяха коментирали това конкретно твърдение. По-ранното участие на Саудитска Арабия в ударите в Ирак бе първата ѝ пряка намеса в конфликта.",
+    "n3.flag":"ТВЪРДЕНИЕ ЗА ЖЕРТВИ СРЕД ГРАЖДАНСКОТО НАСЕЛЕНИЕ: САМО ОТ ИРАНСКИТЕ ВЛАСТИ, НЕПОТВЪРДЕНО НЕЗАВИСИМО",
+    "n4.title":"Сенатът на САЩ предстои да гласува нов пакет санкции срещу Русия",
+    "n4.text":"Преразгледан законопроект за санкции, насочен срещу президента Путин, висши руски служители и финансови и енергийни институции, отива на гласуване в Сената, дни след като украинската атака срещу иранския кораб в Каспийско море допълнително повиши напрежението.",
+    "n5.title":"САЩ и Саудитска Арабия атакуват подкрепяни от Иран групировки в Ирак",
+    "n5.text":"Вашингтон и Рияд проведоха съвместни удари срещу свързани с Иран милиции в Ирак, които обвиняват за дронови атаки срещу саудитски петролни съоръжения. САЩ твърдят, че отделно са прехванали ракети, изстреляни срещу техните войски в региона; Иран предупреди, че приписването на отговорност за ударите в Ирак би било сериозна грешка в преценката.",
+    "n6.title":"Тръмп и Нетаняху водят \"приятелски\" разговори, докато Техеран запазва подхода си на контрол над Ормуз",
+    "n6.text":"Иранското правителство потвърди намерението си да продължи да ограничава корабоплавателните маршрути през протока Ормуз, докато президентът на САЩ Тръмп и израелският премиер Нетаняху водеха разговори, които и двете страни описаха като сърдечни, без обявен публично пробив.",
+    "n7.title":"Иранският флот връща назад шест кораба, опитали неразрешени маршрути през Ормуз",
+    "n7.text":"Флотът на иранската Революционна гвардия заяви, че е спрял и върнал назад шест кораба, опитали да преминат през протока Ормуз извън определения коридор, като е изстрелял предупредителни изстрели, съобщи иранската държавна телевизия.",
+    "n8.title":"Тръмп и Зеленски се срещат в Белия дом, докато войните в Украйна и Иран \"се преплитат\"",
+    "n8.text":"Украинският президент Зеленски се срещна с президента Тръмп във Вашингтон, докато Сенатът се готвеше да гласува новия пакет санкции срещу Русия. Анализатори отбелязаха, че конфликтите Русия-Украйна и САЩ-Иран стават все по-преплетени, дни след украинската атака срещу плавателни съдове в Каспийско море.",
+    "timeline.footnote":"Реални, датирани събития, пренаписани със собствени думи след сравняване на източниците — никога копирани. Не се актуализира на живо; съдържанието се обновява, когато нови развития бъдат анализирани и потвърдени.",
   },
   hr:{
     "filter.all":"Sve","filter.ua":"Ukrajina · Rusija","filter.me":"SAD · Izrael · Iran",
@@ -1111,7 +1209,25 @@ const dict = {
     "chart.month":"Mjesec po mjesec","chart.year":"Godina po godina",
     "chart.note":"Primjer podataka u demonstracijske svrhe — nisu stvarne cijene.",
     "country.IT":"Italija","country.DE":"Njemačka","country.FR":"Francuska","country.ES":"Španjolska","country.UA":"Ukrajina","country.US":"Sjedinjene Države",
-    "footer.text":"Demo dizajna. Prikazani sadržaj, izvori i cijene su rezervirana mjesta: konačna verzija sadržavat će stvarne, provjerljive i datirane izvore."
+    "footer.text":"Stvarni, provjereni podaci — prepisani iz više izvora, s točnim datumom i vremenom. Cijene goriva obuhvaćaju svih 27 država EU-a plus SAD. Vijesti su trenutno dostupne na engleskom, talijanskom, francuskom, njemačkom, španjolskom i portugalskom; ostali jezici prikazuju engleske naslove dok je ostatak sučelja u potpunosti preveden.",
+    "n1.title":"Ruski napadi ubijaju najmanje 8 ljudi u Ukrajini, dopiru sve do Lavova",
+    "n1.text":"Zračni napadi tijekom noći pogodili su nekoliko ukrajinskih regija, proširivši se na zapad sve do Lavova i prisilivši susjednu Poljsku da digne borbene zrakoplove. Napad je uslijedio dan nakon što je predsjednik Zelenski upozorio na vjerojatnost \"masovnog\" udara. Francuski predsjednik Macron osudio je i napade i navodno kršenje poljskog zračnog prostora.",
+    "n2.title":"Ukrajina pogađa brod povezan s Iranom na Kaspijskom moru; Kijev tvrdi da je bilo nenamjerno, Teheran ipak traži odštetu",
+    "n2.text":"Ukrajinske snage pogodile su plovila na Kaspijskom moru za koja Kijev tvrdi da su bila ruski ratni brod i vojni teret povezan s Iranom. Iran tvrdi da je umjesto toga pogođen civilni brod natovaren željezom, pri čemu je poginuo jedan mornar, a nekoliko drugih je ranjeno. Ukrajinski ministar vanjskih poslova rekao je iranskom kolegi da napad nije bio namjeran i da Kijev ne želi eskalaciju, prema vlastitom izvještaju Irana o tom razgovoru — no iranski ministar vanjskih poslova ipak je taj napad nazvao kršenjem Povelje UN-a, tražeći odštetu, a visoki iranski zastupnik upozorio je na moguću odmazdu. Odvojeno, Kijev tvrdi da su ruski napadi na supermarket ubili šestero ljudi, uključujući dijete, dok Moskva tvrdi da su ukrajinski napadi ubili četvero ljudi na njezinoj strani.",
+    "n3.title":"SAD nastavlja izravne napade na Iran; Teheran tvrdi da je stambena zgrada pogođena na otoku Qeshm",
+    "n3.text":"Nakon napada na skupine koje podržava Iran u Iraku, SAD je tijekom noći napao ciljeve u iranskim pokrajinama Hormozgan, Khuzestan i Bushehr. Središnje zapovjedništvo SAD-a izjavilo je da je pogodilo desetke ciljeva Revolucionarne garde, uključujući zapovjedna središta te raketne i dronske instalacije. Iranske vlasti tvrde da je pogođena i stambena zgrada na otoku Qeshm, u Hormuškom tjesnacu, pri čemu su navodno poginule tri osobe; SAD u trenutku ove vijesti nije komentirao tu konkretnu tvrdnju. Ranije sudjelovanje Saudijske Arabije u napadima u Iraku obilježilo je njezino prvo izravno uključivanje u sukob.",
+    "n3.flag":"TVRDNJA O CIVILNIM ŽRTVAMA: SAMO IRANSKE VLASTI, NIJE NEOVISNO POTVRĐENO",
+    "n4.title":"Senat SAD-a spreman glasati o novom paketu sankcija Rusiji",
+    "n4.text":"Izmijenjeni prijedlog zakona o sankcijama, usmjeren protiv predsjednika Putina, visokih ruskih dužnosnika te financijskih i energetskih institucija, upućen je na glasovanje u Senatu, dana nakon što je ukrajinski napad na iranski brod na Kaspijskom moru dodatno podigao napetosti.",
+    "n5.title":"SAD i Saudijska Arabija napadaju skupine koje podržava Iran u Iraku",
+    "n5.text":"Washington i Rijad proveli su zajedničke napade na milicije bliske Iranu u Iraku, koje okrivljuju za dronske napade na saudijska naftna postrojenja. SAD tvrdi da je odvojeno presreo rakete ispaljene na njegove trupe u regiji; Iran je upozorio da bi njegovo okrivljavanje za napade u Iraku bila ozbiljna pogrešna procjena.",
+    "n6.title":"Trump i Netanyahu vode \"prijateljske\" razgovore dok Teheran zadržava svoj pristup kontrole nad Hormuzom",
+    "n6.text":"Iranska vlada ponovila je namjeru da nastavi ograničavati plovne rute kroz Hormuški tjesnac, dok su predsjednik SAD-a Trump i izraelski premijer Netanyahu vodili razgovore koje su obje strane opisale kao srdačne, bez javno najavljenog proboja.",
+    "n7.title":"Iranska mornarica vraća šest brodova koji su pokušali neovlaštene rute kroz Hormuz",
+    "n7.text":"Mornarica iranske Revolucionarne garde izjavila je da je zaustavila i vratila šest brodova koji su pokušali proći kroz Hormuški tjesnac izvan određenog koridora, ispalivši upozoravajuće hice, prema iranskoj državnoj televiziji.",
+    "n8.title":"Trump i Zelenski sastaju se u Bijeloj kući dok se ratovi u Ukrajini i Iranu \"spajaju\"",
+    "n8.text":"Ukrajinski predsjednik Zelenski sastao se s predsjednikom Trumpom u Washingtonu dok se Senat pripremao glasati o novom paketu sankcija Rusiji. Analitičari su primijetili da se sukobi Rusija-Ukrajina i SAD-Iran sve više isprepliću, dana nakon ukrajinskog napada na plovila na Kaspijskom moru.",
+    "timeline.footnote":"Stvarni, datirani događaji, prepisani vlastitim riječima nakon usporedbe izvora — nikad kopirani. Nema uživo ažuriranja; sadržaj se osvježava kada se novi razvoji analiziraju i potvrde.",
   },
   cs:{
     "filter.all":"Vše","filter.ua":"Ukrajina · Rusko","filter.me":"USA · Izrael · Írán",
@@ -1135,7 +1251,25 @@ const dict = {
     "chart.month":"Měsíc po měsíci","chart.year":"Rok po roce",
     "chart.note":"Ukázková data pro demonstrační účely — nejedná se o skutečné ceny.",
     "country.IT":"Itálie","country.DE":"Německo","country.FR":"Francie","country.ES":"Španělsko","country.UA":"Ukrajina","country.US":"Spojené státy",
-    "footer.text":"Návrhová ukázka. Zobrazený obsah, zdroje a ceny jsou zástupné: finální verze bude obsahovat skutečné, ověřitelné a datované zdroje."
+    "footer.text":"Skutečná, ověřená data — přepsaná z více zdrojů, s přesným datem a časem. Ceny paliv pokrývají všech 27 členských států EU a USA. Zprávy jsou nyní dostupné v angličtině, italštině, francouzštině, němčině, španělštině a portugalštině; ostatní jazyky zobrazují anglické titulky, zatímco zbytek rozhraní je plně přeložen.",
+    "n1.title":"Ruské útoky zabíjejí nejméně 8 lidí na Ukrajině, dosahují až do Lvova",
+    "n1.text":"Letecké útoky během noci zasáhly několik ukrajinských regionů a rozšířily se na západ až do Lvova, což donutilo sousední Polsko vyslat stíhačky. Útok přišel den poté, co prezident Zelenskyj varoval před pravděpodobným \"masivním\" úderem. Francouzský prezident Macron odsoudil jak útoky, tak nahlášené narušení polského vzdušného prostoru.",
+    "n2.title":"Ukrajina zasáhla loď spojenou s Íránem v Kaspickém moři; Kyjev mluví o nezáměrném činu, Teherán přesto žádá odškodnění",
+    "n2.text":"Ukrajinské síly zasáhly plavidla v Kaspickém moři, o nichž Kyjev tvrdí, že šlo o ruskou válečnou loď a vojenský náklad spojený s Íránem. Írán tvrdí, že místo toho byla zasažena civilní loď naložená železem, přičemž zahynul jeden námořník a několik dalších bylo zraněno. Ukrajinský ministr zahraničí řekl svému íránskému protějšku, že útok nebyl záměrný a že Kyjev nechce eskalaci, podle vlastního popisu hovoru ze strany Íránu — íránský ministr zahraničí to však přesto označil za porušení Charty OSN a požadoval odškodnění, a vysoký íránský poslanec varoval před možnou odvetou. Kyjev odděleně tvrdí, že ruské útoky na supermarket zabily šest lidí, včetně dítěte, zatímco Moskva tvrdí, že ukrajinské útoky zabily čtyři lidi na její straně.",
+    "n3.title":"USA obnovují přímé útoky na Írán; Teherán tvrdí, že byla zasažena obytná budova na ostrově Qeshm",
+    "n3.text":"Po útocích na íránem podporované skupiny v Iráku USA během noci zasáhly cíle v íránských provinciích Hormozgán, Chúzestán a Búšehr. Americké centrální velitelství uvedlo, že zasáhlo desítky cílů Revoluční gardy, včetně velitelských center a raketových a dronových zařízení. Íránské úřady tvrdí, že byla zasažena i obytná budova na ostrově Qeshm v Hormuzském průlivu, údajně se třemi mrtvými; USA se k tomuto konkrétnímu tvrzení v době zveřejnění nevyjádřily. Dřívější účast Saúdské Arábie na útocích v Iráku znamenala její první přímé zapojení do konfliktu.",
+    "n3.flag":"TVRZENÍ O CIVILNÍCH OBĚTECH: POUZE ÍRÁNSKÉ ÚŘADY, NEZÁVISLE NEPOTVRZENO",
+    "n4.title":"Senát USA má hlasovat o novém balíčku sankcí vůči Rusku",
+    "n4.text":"Upravený návrh sankčního zákona zaměřený na prezidenta Putina, vysoké ruské úředníky a finanční a energetické instituce míří k hlasování v Senátu, dny poté, co ukrajinský útok na íránskou loď v Kaspickém moři dále zvýšil napětí.",
+    "n5.title":"USA a Saúdská Arábie útočí na íránem podporované skupiny v Iráku",
+    "n5.text":"Washington a Rijád provedly společné útoky proti milicím spřízněným s Íránem v Iráku, které viní z dronových útoků na saúdská ropná zařízení. USA uvádějí, že odděleně zachytily rakety vypálené na jejich jednotky v regionu; Írán varoval, že jeho obvinění z útoků v Iráku by bylo vážným chybným odhadem.",
+    "n6.title":"Trump a Netanjahu vedou \"přátelská\" jednání, zatímco Teherán trvá na svém přístupu kontroly nad Hormuzem",
+    "n6.text":"Íránská vláda znovu potvrdila záměr nadále omezovat lodní trasy Hormuzským průlivem, zatímco prezident USA Trump a izraelský premiér Netanjahu vedli jednání, která obě strany označily za srdečná, bez veřejně oznámeného průlomu.",
+    "n7.title":"Íránské námořnictvo zahnalo zpět šest lodí, které se pokusily o neschválené trasy Hormuzem",
+    "n7.text":"Námořnictvo íránské Revoluční gardy uvedlo, že zastavilo a zahnalo zpět šest lodí, které se pokoušely proplout Hormuzským průlivem mimo vyznačený koridor, přičemž vypálilo varovné výstřely, podle íránské státní televize.",
+    "n8.title":"Trump a Zelenskyj se setkávají v Bílém domě, zatímco se války na Ukrajině a v Íránu \"sbíhají\"",
+    "n8.text":"Ukrajinský prezident Zelenskyj se setkal s prezidentem Trumpem ve Washingtonu, zatímco se Senát připravoval hlasovat o novém sankčním balíčku vůči Rusku. Analytici poznamenali, že konflikty Rusko-Ukrajina a USA-Írán se stále více proplétají, dny po ukrajinském útoku na plavidla v Kaspickém moři.",
+    "timeline.footnote":"Skutečné, datované události, přepsané vlastními slovy po porovnání zdrojů — nikdy nekopírované. Nejde o živou aktualizaci; obsah se obnovuje, jakmile jsou analyzovány a ověřeny nové vývoje.",
   },
   da:{
     "filter.all":"Alle","filter.ua":"Ukraine · Rusland","filter.me":"USA · Israel · Iran",
@@ -1159,7 +1293,25 @@ const dict = {
     "chart.month":"Måned for måned","chart.year":"År for år",
     "chart.note":"Eksempeldata til demonstrationsformål — ikke rigtige priser.",
     "country.IT":"Italien","country.DE":"Tyskland","country.FR":"Frankrig","country.ES":"Spanien","country.UA":"Ukraine","country.US":"USA",
-    "footer.text":"Designdemo. Vist indhold, kilder og priser er pladsholdere: den endelige version vil indeholde rigtige, verificerbare og daterede kilder."
+    "footer.text":"Ægte, verificerede data — omskrevet fra flere kilder, med præcis dato og klokkeslæt. Brændstofpriser dækker alle 27 EU-lande plus USA. Nyheder er i øjeblikket tilgængelige på engelsk, italiensk, fransk, tysk, spansk og portugisisk; andre sprog viser engelske overskrifter, mens resten af grænsefladen er fuldt oversat.",
+    "n1.title":"Russiske angreb dræber mindst 8 mennesker i Ukraine, når helt til Lviv",
+    "n1.text":"Luftangreb ramte flere ukrainske regioner natten over og bredte sig mod vest helt til Lviv, hvilket tvang nabolandet Polen til at sende kampfly i luften. Angrebet kom en dag efter, at præsident Zelensky advarede om et sandsynligt \"massivt\" angreb. Den franske præsident Macron fordømte både angrebene og den rapporterede krænkelse af polsk luftrum.",
+    "n2.title":"Ukraine rammer iransk-forbundet skib i Det Kaspiske Hav; Kyiv kalder det utilsigtet, Teheran kræver alligevel erstatning",
+    "n2.text":"Ukrainske styrker ramte fartøjer i Det Kaspiske Hav, som Kyiv siger var et russisk krigsskib og iransk-forbundet militær last. Iran siger, at det i stedet var et civilt skib lastet med jern, der blev ramt, hvilket dræbte en sømand og sårede flere andre. Ukraines udenrigsminister fortalte sin iranske modpart, at angrebet var utilsigtet, og at Kyiv ikke ønsker optrapning, ifølge Irans egen gengivelse af samtalen — men Irans udenrigsminister kaldte det alligevel en krænkelse af FN-pagten og krævede erstatning, og en højtstående iransk parlamentariker advarede om mulig gengældelse. Separat siger Kyiv, at russiske angreb på et supermarked dræbte seks mennesker, heriblandt et barn, mens Moskva siger, at ukrainske angreb dræbte fire mennesker på russisk side.",
+    "n3.title":"USA genoptager direkte angreb på Iran; Teheran siger, at en beboelsesejendom blev ramt på Qeshm",
+    "n3.text":"Efter angreb på Iran-støttede grupper i Irak ramte USA natten over mål i de iranske provinser Hormozgan, Khuzestan og Bushehr. Det amerikanske centralkommando siger, at det ramte snesevis af Revolutionsgardens mål, herunder kommandocentre samt missil- og droneanlæg. Iranske myndigheder siger, at en beboelsesejendom på øen Qeshm i Hormuzstrædet også blev ramt, angiveligt med tre dræbte; USA havde ikke kommenteret denne specifikke påstand på tidspunktet for denne nyhed. Saudi-Arabiens tidligere deltagelse i angrebene i Irak markerede landets første direkte involvering i konflikten.",
+    "n3.flag":"PÅSTAND OM CIVILE OFRE: KUN IRANSKE MYNDIGHEDER, IKKE UAFHÆNGIGT BEKRÆFTET",
+    "n4.title":"Det amerikanske senat klar til at stemme om ny Rusland-sanktionspakke",
+    "n4.text":"Et revideret sanktionslovforslag rettet mod præsident Putin, højtstående russiske embedsmænd samt finans- og energiinstitutioner er på vej til afstemning i Senatet, dage efter at Ukraines angreb på et iransk skib i Det Kaspiske Hav yderligere øgede spændingerne.",
+    "n5.title":"USA og Saudi-Arabien angriber Iran-støttede grupper i Irak",
+    "n5.text":"Washington og Riyadh udførte fælles angreb mod Iran-nære militser i Irak, som de anklager for droneangreb på saudiske olieanlæg. USA siger, at det separat opsnappede missiler affyret mod dets tropper i regionen; Iran advarede om, at det ville være en alvorlig fejlberegning at blive holdt ansvarlig for angrebene i Irak.",
+    "n6.title":"Trump og Netanyahu holder \"venskabelige\" samtaler, mens Teheran fastholder sin kontroltilgang til Hormuz",
+    "n6.text":"Den iranske regering gentog sin hensigt om fortsat at begrænse skibsruter gennem Hormuzstrædet, mens USA's præsident Trump og Israels premierminister Netanyahu holdt samtaler, som begge parter beskrev som hjertelige, uden noget offentligt annonceret gennembrud.",
+    "n7.title":"Iransk flåde sender seks skibe tilbage, der forsøgte uautoriserede ruter gennem Hormuz",
+    "n7.text":"Den iranske Revolutionsgardes flåde siger, at den stoppede og sendte seks skibe tilbage, som forsøgte at sejle gennem Hormuzstrædet uden for den udpegede korridor, og affyrede advarselsskud, ifølge iransk statstv.",
+    "n8.title":"Trump og Zelensky mødes i Det Hvide Hus, mens krigene i Ukraine og Iran \"smelter sammen\"",
+    "n8.text":"Ukraines præsident Zelensky mødtes med præsident Trump i Washington, mens Senatet forberedte en afstemning om den nye Ruslands-sanktionspakke. Analytikere bemærkede, at konflikterne Rusland-Ukraine og USA-Iran i stigende grad er flettet sammen, dage efter Ukraines angreb på fartøjer i Det Kaspiske Hav.",
+    "timeline.footnote":"Ægte, daterede begivenheder, omskrevet med egne ord efter sammenligning af kilder — aldrig kopieret. Ikke en live-opdatering; indholdet opdateres, når nye udviklinger analyseres og verificeres.",
   },
   et:{
     "filter.all":"Kõik","filter.ua":"Ukraina · Venemaa","filter.me":"USA · Iisrael · Iraan",
@@ -1183,7 +1335,25 @@ const dict = {
     "chart.month":"Kuu-kuult","chart.year":"Aasta-aastalt",
     "chart.note":"Näidisandmed demonstratsiooni eesmärgil — mitte tegelikud hinnad.",
     "country.IT":"Itaalia","country.DE":"Saksamaa","country.FR":"Prantsusmaa","country.ES":"Hispaania","country.UA":"Ukraina","country.US":"Ameerika Ühendriigid",
-    "footer.text":"Disainidemo. Näidatud sisu, allikad ja hinnad on kohatäited: lõplik versioon sisaldab tegelikke, kontrollitavaid ja kuupäevastatud allikaid."
+    "footer.text":"Tõelised, kontrollitud andmed — ümber kirjutatud mitme allika põhjal, täpse kuupäeva ja kellaajaga. Kütusehinnad hõlmavad kõiki 27 ELi liikmesriiki ja USA-d. Uudised on praegu saadaval inglise, itaalia, prantsuse, saksa, hispaania ja portugali keeles; teised keeled näitavad ingliskeelseid pealkirju, samal ajal kui ülejäänud liides on täielikult tõlgitud.",
+    "n1.title":"Venemaa rünnakud tapavad Ukrainas vähemalt 8 inimest, ulatuvad Lvivini",
+    "n1.text":"Õhurünnakud tabasid öö jooksul mitut Ukraina piirkonda, ulatudes läände kuni Lvivini ning sundides naaberriiki Poolat tõstma õhku hävitajad. Rünnak toimus päev pärast seda, kui president Zelenskõi hoiatas tõenäolise \"massiivse\" löögi eest. Prantsusmaa president Macron mõistis hukka nii rünnakud kui ka teatatud Poola õhuruumi rikkumise.",
+    "n2.title":"Ukraina ründab Kaspia merel Iraaniga seotud laeva; Kiiev nimetab seda tahtmatuks, kuid Teheran nõuab siiski hüvitist",
+    "n2.text":"Ukraina väed ründasid Kaspia merel aluseid, mis Kiievi sõnul olid Venemaa sõjalaev ja Iraaniga seotud sõjaline last. Iraan väidab, et selle asemel tabati raua veosega tsiviillaeva, mille tagajärjel hukkus üks meremees ja mitu sai vigastada. Ukraina välisminister ütles oma Iraani ametikaaslasele, et rünnak polnud tahtlik ja et Kiiev ei soovi eskalatsiooni — nii kirjeldab kõnet Iraan ise —, kuid Iraani välisminister nimetas rünnakut siiski ÜRO põhikirja rikkumiseks, nõudes hüvitist, ja kõrge Iraani parlamendiliige hoiatas võimaliku kättemaksu eest. Eraldi väidab Kiiev, et Venemaa rünnakud supermarketile tapsid kuus inimest, sealhulgas ühe lapse, samas kui Moskva väidab, et Ukraina rünnakud tapsid neli inimest tema poolel.",
+    "n3.title":"USA jätkab otseseid rünnakuid Iraani vastu; Teheran väidab, et Qeshmi saarel tabati elamut",
+    "n3.text":"Pärast rünnakuid Iraani toetatud rühmituste vastu Iraagis ründas USA öö jooksul sihtmärke Iraani Hormozgani, Khuzestani ja Bushehri provintsides. USA Kesk-väejuhatus teatas, et tabas kümneid Revolutsioonilise Kaardiväe sihtmärke, sealhulgas juhtimiskeskusi ning raketi- ja droonirajatisi. Iraani võimud väidavad, et tabati ka elamut Hormuze väinas asuval Qeshmi saarel, väidetavalt hukkus kolm inimest; USA polnud selle avalduse tegemise ajal seda konkreetset väidet kommenteerinud. Saudi Araabia varasem osalemine Iraagi rünnakutes tähistas tema esimest otsest sekkumist konflikti.",
+    "n3.flag":"VÄIDE TSIVIILOHVRITE KOHTA: AINULT IRAANI VÕIMUDE SÕNUL, SÕLTUMATULT KINNITAMATA",
+    "n4.title":"USA senat valmistub hääletama uue Venemaa-vastase sanktsioonipaketi üle",
+    "n4.text":"Muudetud sanktsioonieelnõu, mis on suunatud president Putini, kõrgete Venemaa ametnike ning finants- ja energiaasutuste vastu, jõuab senati hääletusele mõni päev pärast seda, kui Ukraina rünnak Iraani laevale Kaspia merel pingeid veelgi tõstis.",
+    "n5.title":"USA ja Saudi Araabia ründavad Iraani toetatud rühmitusi Iraagis",
+    "n5.text":"Washington ja Riyadh viisid läbi ühisrünnakud Iraaniga lähedaste relvarühmituste vastu Iraagis, keda süüdistatakse droonirünnakutes Saudi Araabia naftarajatistele. USA väidab, et tõkestas eraldi rakette, mis lasti tema vägede pihta piirkonnas; Iraan hoiatas, et tema süüdistamine Iraagi rünnakutes oleks tõsine valearvestus.",
+    "n6.title":"Trump ja Netanyahu peavad \"sõbralikke\" kõnelusi, samal ajal kui Teheran säilitab oma kontrollihoiaku Hormuze suhtes",
+    "n6.text":"Iraani valitsus kinnitas kavatsust jätkata laevatee piiramist Hormuze väinas, samal ajal kui USA president Trump ja Iisraeli peaminister Netanyahu pidasid kõnelusi, mida mõlemad pooled nimetasid südamlikuks, ilma avalikult teatatud läbimurdeta.",
+    "n7.title":"Iraani merevägi tõrjub tagasi kuus laeva, mis üritasid Hormuzes lubamatuid marsruute",
+    "n7.text":"Iraani Revolutsioonilise Kaardiväe merevägi teatas, et peatas ja tõrjus tagasi kuus laeva, mis üritasid läbida Hormuze väina väljaspool ettenähtud koridori, tehes hoiatuslaske, vahendas Iraani riiklik televisioon.",
+    "n8.title":"Trump ja Zelenskõi kohtuvad Valges Majas, kui Ukraina ja Iraani sõjad \"põimuvad\"",
+    "n8.text":"Ukraina president Zelenskõi kohtus Washingtonis president Trumpiga, samal ajal kui senat valmistus hääletama uue Venemaa-vastase sanktsioonipaketi üle. Analüütikud märkisid, et Venemaa-Ukraina ja USA-Iraani konfliktid põimuvad üha enam, mõni päev pärast Ukraina rünnakut Kaspia mere alustele.",
+    "timeline.footnote":"Tõelised, kuupäevastatud sündmused, ümber kirjutatud oma sõnadega pärast allikate võrdlemist — mitte kunagi kopeeritud. See ei ole reaalajas uuendus; sisu värskendatakse, kui uusi arenguid analüüsitakse ja kinnitatakse.",
   },
   fi:{
     "filter.all":"Kaikki","filter.ua":"Ukraina · Venäjä","filter.me":"USA · Israel · Iran",
@@ -1207,7 +1377,25 @@ const dict = {
     "chart.month":"Kuukausittain","chart.year":"Vuosittain",
     "chart.note":"Esimerkkitietoa demonstraatiotarkoituksessa — ei todellisia hintoja.",
     "country.IT":"Italia","country.DE":"Saksa","country.FR":"Ranska","country.ES":"Espanja","country.UA":"Ukraina","country.US":"Yhdysvallat",
-    "footer.text":"Suunnitteludemo. Näytetty sisältö, lähteet ja hinnat ovat paikkamerkkejä: lopullinen versio sisältää todellisia, todennettavia ja päivättyjä lähteitä."
+    "footer.text":"Todellista, todennettua tietoa — uudelleen kirjoitettu useista lähteistä, tarkalla päivämäärällä ja kellonajalla. Polttoainehinnat kattavat kaikki 27 EU-maata sekä Yhdysvallat. Uutiset ovat tällä hetkellä saatavilla englanniksi, italiaksi, ranskaksi, saksaksi, espanjaksi ja portugaliksi; muut kielet näyttävät englanninkieliset otsikot, kun taas muu käyttöliittymä on täysin käännetty.",
+    "n1.title":"Venäjän iskut tappavat vähintään 8 ihmistä Ukrainassa, ulottuvat Lviviin asti",
+    "n1.text":"Ilmaiskut osuivat yön aikana useisiin Ukrainan alueisiin ulottuen lännessä aina Lviviin asti, mikä pakotti naapurimaa Puolan nostamaan hävittäjiä ilmaan. Isku tapahtui päivä sen jälkeen, kun presidentti Zelenskyi varoitti todennäköisestä \"massiivisesta\" iskusta. Ranskan presidentti Macron tuomitsi sekä iskut että ilmoitetun Puolan ilmatilan loukkauksen.",
+    "n2.title":"Ukraina iskee Iraniin liitettyyn alukseen Kaspianmerellä; Kiova sanoo sen olleen tahatonta, Teheran vaatii silti korvauksia",
+    "n2.text":"Ukrainan joukot iskivät Kaspianmerellä aluksiin, joiden Kiova sanoo olleen venäläinen sotalaiva ja Iraniin liittyvä sotilaslasti. Iran sanoo, että sen sijaan osui siviilialus, jossa oli rautalastia, minkä seurauksena yksi merimies kuoli ja useita muita loukkaantui. Ukrainan ulkoministeri kertoi iranilaiselle kollegalleen, ettei isku ollut tahallinen ja ettei Kiova halua eskalaatiota, Iranin oman kuvauksen mukaan puhelusta — mutta Iranin ulkoministeri kutsui iskua silti YK:n peruskirjan rikkomukseksi ja vaati korvauksia, ja korkea-arvoinen iranilainen kansanedustaja varoitti mahdollisesta kostosta. Erikseen Kiova sanoo, että Venäjän iskut supermarkettiin tappoivat kuusi ihmistä, mukaan lukien lapsen, kun taas Moskova sanoo Ukrainan iskujen tappaneen neljä ihmistä sen puolella.",
+    "n3.title":"Yhdysvallat jatkaa suoria iskuja Iraniin; Teheran sanoo asuinrakennuksen osuneen Qeshmin saarella",
+    "n3.text":"Iranin tukemia ryhmiä vastaan Irakissa tehtyjen iskujen jälkeen Yhdysvallat iski yön aikana kohteisiin Iranin Hormozganin, Khuzestanin ja Bushehrin maakunnissa. Yhdysvaltain keskuskomento ilmoitti osuneensa kymmeniin vallankumouskaartin kohteisiin, mukaan lukien komentokeskuksiin sekä ohjus- ja droonilaitoksiin. Iranin viranomaiset väittävät, että myös asuinrakennus Hormuzinsalmen Qeshmin saarella osui, ja väitetysti kolme ihmistä kuoli; Yhdysvallat ei ollut kommentoinut tätä tiettyä väitettä tämän uutisen julkaisuhetkellä. Saudi-Arabian aiempi osallistuminen Irakin iskuihin merkitsi sen ensimmäistä suoraa osallistumista konfliktiin.",
+    "n3.flag":"VÄITE SIVIILIUHREISTA: VAIN IRANIN VIRANOMAISTEN MUKAAN, EI RIIPPUMATTOMASTI VAHVISTETTU",
+    "n4.title":"Yhdysvaltain senaatti valmis äänestämään uudesta Venäjä-pakotepaketista",
+    "n4.text":"Tarkistettu pakotelakiesitys, joka kohdistuu presidentti Putiniin, korkeisiin venäläisvirkamiehiin sekä rahoitus- ja energialaitoksiin, etenee senaatin äänestykseen päivien kuluttua siitä, kun Ukrainan isku iranilaiseen alukseen Kaspianmerellä lisäsi jännitteitä entisestään.",
+    "n5.title":"Yhdysvallat ja Saudi-Arabia iskevät Iranin tukemiin ryhmiin Irakissa",
+    "n5.text":"Washington ja Riad toteuttivat yhteisiä iskuja Iranin lähellä oleviin miliiseihin Irakissa, joita ne syyttävät droonihyökkäyksistä saudiarabialaisiin öljylaitoksiin. Yhdysvallat sanoo torjuneensa erikseen ohjuksia, jotka ammuttiin sen joukkoja kohti alueella; Iran varoitti, että sen syyttäminen Irakin iskuista olisi vakava laskuvirhe.",
+    "n6.title":"Trump ja Netanjahu käyvät \"ystävällismielisiä\" keskusteluja, kun Teheran pitää kiinni valvontalinjastaan Hormuzin suhteen",
+    "n6.text":"Iranin hallitus toisti aikomuksensa rajoittaa edelleen laivareittejä Hormuzinsalmen kautta, kun Yhdysvaltain presidentti Trump ja Israelin pääministeri Netanjahu kävivät keskusteluja, joita molemmat osapuolet kuvasivat sydämellisiksi, ilman julkisesti ilmoitettua läpimurtoa.",
+    "n7.title":"Iranin laivasto käännyttää takaisin kuusi alusta, jotka yrittivät luvattomia reittejä Hormuzissa",
+    "n7.text":"Iranin vallankumouskaartin laivasto sanoi pysäyttäneensä ja käännyttäneensä takaisin kuusi alusta, jotka yrittivät kulkea Hormuzinsalmen läpi määrätyn käytävän ulkopuolelta, ja ampuneensa varoituslaukauksia, Iranin valtiontelevision mukaan.",
+    "n8.title":"Trump ja Zelenskyi tapaavat Valkoisessa talossa, kun Ukrainan ja Iranin sodat \"kietoutuvat yhteen\"",
+    "n8.text":"Ukrainan presidentti Zelenskyi tapasi presidentti Trumpin Washingtonissa, kun senaatti valmistautui äänestämään uudesta Venäjä-pakotepaketista. Analyytikot huomauttivat, että Venäjä-Ukraina- ja Yhdysvallat-Iran-konfliktit kietoutuvat yhä enemmän toisiinsa päivien kuluttua Ukrainan iskusta Kaspianmeren aluksiin.",
+    "timeline.footnote":"Todellisia, päivättyjä tapahtumia, uudelleen kirjoitettu omin sanoin lähteiden vertailun jälkeen — ei koskaan kopioitu. Ei suoraa päivitystä; sisältö päivitetään, kun uusia kehityskulkuja analysoidaan ja vahvistetaan.",
   },
   el:{
     "filter.all":"Όλα","filter.ua":"Ουκρανία · Ρωσία","filter.me":"ΗΠΑ · Ισραήλ · Ιράν",
@@ -1231,7 +1419,25 @@ const dict = {
     "chart.month":"Μήνα με τον μήνα","chart.year":"Έτος με το έτος",
     "chart.note":"Δεδομένα παραδείγματος για επιδεικτικούς σκοπούς — όχι πραγματικές τιμές.",
     "country.IT":"Ιταλία","country.DE":"Γερμανία","country.FR":"Γαλλία","country.ES":"Ισπανία","country.UA":"Ουκρανία","country.US":"Ηνωμένες Πολιτείες",
-    "footer.text":"Επίδειξη σχεδίασης. Το περιεχόμενο, οι πηγές και οι τιμές που εμφανίζονται είναι δέσμες θέσης: η τελική έκδοση θα φέρει πραγματικές, επαληθεύσιμες και χρονολογημένες πηγές."
+    "footer.text":"Πραγματικά, επαληθευμένα δεδομένα — αναδιατυπωμένα από πολλαπλές πηγές, με ακριβή ημερομηνία και ώρα. Οι τιμές καυσίμων καλύπτουν και τα 27 κράτη-μέλη της ΕΕ συν τις ΗΠΑ. Οι ειδήσεις είναι προς το παρόν διαθέσιμες στα αγγλικά, ιταλικά, γαλλικά, γερμανικά, ισπανικά και πορτογαλικά· άλλες γλώσσες εμφανίζουν αγγλικούς τίτλους, ενώ η υπόλοιπη διεπαφή είναι πλήρως μεταφρασμένη.",
+    "n1.title":"Ρωσικά πλήγματα σκοτώνουν τουλάχιστον 8 άτομα στην Ουκρανία, φτάνουν έως το Λβιβ",
+    "n1.text":"Αεροπορικά πλήγματα έπληξαν πολλές ουκρανικές περιοχές κατά τη διάρκεια της νύχτας, επεκτεινόμενα δυτικά έως το Λβιβ, αναγκάζοντας τη γειτονική Πολωνία να απογειώσει μαχητικά. Η επίθεση ήρθε μία ημέρα αφότου ο πρόεδρος Ζελένσκι προειδοποίησε για πιθανό \"μαζικό\" πλήγμα. Ο Γάλλος πρόεδρος Μακρόν καταδίκασε τόσο τα πλήγματα όσο και την καταγγελθείσα παραβίαση του πολωνικού εναέριου χώρου.",
+    "n2.title":"Η Ουκρανία πλήττει σκάφος συνδεδεμένο με το Ιράν στην Κασπία Θάλασσα· το Κίεβο μιλά για ακούσια ενέργεια, η Τεχεράνη ζητά ωστόσο αποζημίωση",
+    "n2.text":"Οι ουκρανικές δυνάμεις έπληξαν σκάφη στην Κασπία Θάλασσα, τα οποία σύμφωνα με το Κίεβο ήταν ρωσικό πολεμικό πλοίο και στρατιωτικό φορτίο συνδεδεμένο με το Ιράν. Το Ιράν υποστηρίζει ότι αντίθετα επλήγη πολιτικό πλοίο που μετέφερε σίδηρο, με αποτέλεσμα τον θάνατο ενός ναυτικού και τον τραυματισμό αρκετών άλλων. Ο Ουκρανός υπουργός Εξωτερικών είπε στον Ιρανό ομόλογό του ότι το πλήγμα δεν ήταν σκόπιμο και ότι το Κίεβο δεν επιθυμεί κλιμάκωση, σύμφωνα με τη δική του περιγραφή του Ιράν για την κλήση — ωστόσο ο Ιρανός υπουργός Εξωτερικών χαρακτήρισε παρόλα αυτά την επίθεση παραβίαση του Χάρτη του ΟΗΕ, ζητώντας αποζημίωση, ενώ ανώτερος Ιρανός βουλευτής προειδοποίησε για πιθανά αντίποινα. Χωριστά, το Κίεβο υποστηρίζει ότι ρωσικά πλήγματα σε σούπερ μάρκετ σκότωσαν έξι άτομα, μεταξύ των οποίων ένα παιδί, ενώ η Μόσχα υποστηρίζει ότι ουκρανικά πλήγματα σκότωσαν τέσσερα άτομα στη δική της πλευρά.",
+    "n3.title":"Οι ΗΠΑ επαναλαμβάνουν άμεσα πλήγματα κατά του Ιράν· η Τεχεράνη λέει ότι επλήγη κατοικημένο κτίριο στο Κεσμ",
+    "n3.text":"Μετά τα πλήγματα κατά ομάδων που υποστηρίζονται από το Ιράν στο Ιράκ, οι ΗΠΑ έπληξαν κατά τη διάρκεια της νύχτας στόχους στις ιρανικές επαρχίες Χορμοζγκάν, Χουζεστάν και Μπουσέρ. Η Κεντρική Διοίκηση των ΗΠΑ δήλωσε ότι έπληξε δεκάδες στόχους της Φρουράς της Επανάστασης, συμπεριλαμβανομένων κέντρων διοίκησης και εγκαταστάσεων πυραύλων και drone. Οι ιρανικές αρχές υποστηρίζουν ότι επλήγη επίσης κατοικημένο κτίριο στο νησί Κεσμ, στο Στενό του Ορμούζ, με φερόμενο απολογισμό τρεις νεκρούς· οι ΗΠΑ δεν είχαν σχολιάσει τη συγκεκριμένη αυτή καταγγελία τη στιγμή αυτής της είδησης. Η προηγούμενη συμμετοχή της Σαουδικής Αραβίας στα πλήγματα στο Ιράκ σηματοδότησε την πρώτη άμεση εμπλοκή της στη σύγκρουση.",
+    "n3.flag":"ΚΑΤΑΓΓΕΛΙΑ ΓΙΑ ΑΜΑΧΟΥΣ: ΜΟΝΟ ΑΠΟ ΙΡΑΝΙΚΕΣ ΑΡΧΕΣ, ΧΩΡΙΣ ΑΝΕΞΑΡΤΗΤΗ ΕΠΙΒΕΒΑΙΩΣΗ",
+    "n4.title":"Η Γερουσία των ΗΠΑ ετοιμάζεται να ψηφίσει νέο πακέτο κυρώσεων κατά της Ρωσίας",
+    "n4.text":"Αναθεωρημένο νομοσχέδιο κυρώσεων που στοχεύει τον πρόεδρο Πούτιν, ανώτερους Ρώσους αξιωματούχους καθώς και χρηματοπιστωτικά και ενεργειακά ιδρύματα οδεύει προς ψήφιση στη Γερουσία, ημέρες μετά το πλήγμα της Ουκρανίας σε ιρανικό σκάφος στην Κασπία Θάλασσα, το οποίο αύξησε περαιτέρω την ένταση.",
+    "n5.title":"ΗΠΑ και Σαουδική Αραβία πλήττουν ομάδες υποστηριζόμενες από το Ιράν στο Ιράκ",
+    "n5.text":"Η Ουάσιγκτον και το Ριάντ πραγματοποίησαν κοινά πλήγματα κατά παραστρατιωτικών ομάδων συνδεδεμένων με το Ιράν στο Ιράκ, τις οποίες κατηγορούν για επιθέσεις με drone σε σαουδαραβικές πετρελαϊκές εγκαταστάσεις. Οι ΗΠΑ αναφέρουν ότι αναχαίτισαν χωριστά πυραύλους που εκτοξεύτηκαν κατά των δυνάμεών τους στην περιοχή· το Ιράν προειδοποίησε ότι η απόδοση ευθυνών σε αυτό για τα πλήγματα στο Ιράκ θα ήταν σοβαρό σφάλμα εκτίμησης.",
+    "n6.title":"Τραμπ και Νετανιάχου πραγματοποιούν \"φιλικές\" συνομιλίες ενώ η Τεχεράνη διατηρεί την προσέγγιση ελέγχου στο Ορμούζ",
+    "n6.text":"Η ιρανική κυβέρνηση επανέλαβε την πρόθεσή της να συνεχίσει τον περιορισμό των ναυτιλιακών οδών μέσω του Στενού του Ορμούζ, ενώ ο πρόεδρος των ΗΠΑ Τραμπ και ο πρωθυπουργός του Ισραήλ Νετανιάχου πραγματοποιούσαν συνομιλίες που και οι δύο πλευρές χαρακτήρισαν εγκάρδιες, χωρίς δημόσια ανακοινωθείσα πρόοδο.",
+    "n7.title":"Το ιρανικό ναυτικό αποκρούει έξι πλοία που επιχείρησαν μη εγκεκριμένες διαδρομές στο Ορμούζ",
+    "n7.text":"Το ναυτικό της ιρανικής Φρουράς της Επανάστασης δήλωσε ότι σταμάτησε και απώθησε έξι πλοία που επιχείρησαν να διέλθουν το Στενό του Ορμούζ εκτός του καθορισμένου διαδρόμου, ρίχνοντας προειδοποιητικούς πυροβολισμούς, σύμφωνα με την ιρανική κρατική τηλεόραση.",
+    "n8.title":"Τραμπ και Ζελένσκι συναντώνται στον Λευκό Οίκο καθώς οι πόλεμοι στην Ουκρανία και το Ιράν \"συγκλίνουν\"",
+    "n8.text":"Ο Ουκρανός πρόεδρος Ζελένσκι συναντήθηκε με τον πρόεδρο Τραμπ στην Ουάσιγκτον καθώς η Γερουσία ετοιμαζόταν να ψηφίσει το νέο πακέτο κυρώσεων κατά της Ρωσίας. Αναλυτές παρατήρησαν ότι οι συγκρούσεις Ρωσίας-Ουκρανίας και ΗΠΑ-Ιράν συνδέονται όλο και περισσότερο, ημέρες μετά το πλήγμα της Ουκρανίας σε σκάφη στην Κασπία Θάλασσα.",
+    "timeline.footnote":"Πραγματικά, χρονολογημένα γεγονότα, αναδιατυπωμένα με δικά μας λόγια μετά από σύγκριση πηγών — ποτέ αντιγραμμένα. Δεν πρόκειται για ενημέρωση σε πραγματικό χρόνο· το περιεχόμενο ανανεώνεται όταν αναλύονται και επαληθεύονται νέες εξελίξεις.",
   },
   hu:{
     "filter.all":"Összes","filter.ua":"Ukrajna · Oroszország","filter.me":"USA · Izrael · Irán",
@@ -1255,7 +1461,25 @@ const dict = {
     "chart.month":"Havi bontásban","chart.year":"Éves bontásban",
     "chart.note":"Mintaadatok bemutatási céllal — nem valós árak.",
     "country.IT":"Olaszország","country.DE":"Németország","country.FR":"Franciaország","country.ES":"Spanyolország","country.UA":"Ukrajna","country.US":"Egyesült Államok",
-    "footer.text":"Design demó. A megjelenített tartalom, források és árak helykitöltők: a végleges verzió valós, ellenőrizhető és dátumozott forrásokat fog tartalmazni."
+    "footer.text":"Valós, ellenőrzött adatok — több forrásból újraírva, pontos dátummal és idővel. Az üzemanyagárak mind a 27 uniós tagállamot és az USA-t is lefedik. A hírek jelenleg angol, olasz, francia, német, spanyol és portugál nyelven érhetők el; más nyelveken angol címek jelennek meg, míg a felület többi része teljesen le van fordítva.",
+    "n1.title":"Orosz csapások legalább 8 embert ölnek meg Ukrajnában, elérik Lvivet",
+    "n1.text":"Légicsapások érték éjszaka Ukrajna több régióját, nyugat felé kiterjedve egészen Lvivig, ami arra kényszerítette a szomszédos Lengyelországot, hogy vadászgépeket küldjön a levegőbe. A támadás egy nappal azután történt, hogy Zelenszkij elnök egy valószínű \"tömeges\" csapásra figyelmeztetett. Macron francia elnök elítélte mind a csapásokat, mind a bejelentett lengyel légtérsértést.",
+    "n2.title":"Ukrajna eltalál egy Iránhoz köthető hajót a Kaszpi-tengeren; Kijev szándékolatlannak nevezi, Teherán mégis kártérítést követel",
+    "n2.text":"Az ukrán erők a Kaszpi-tengeren olyan hajókat találtak el, amelyekről Kijev azt állítja, hogy egy orosz hadihajó és Iránhoz köthető katonai rakomány voltak. Irán szerint ehelyett egy vasat szállító polgári hajót találtak el, amelynek következtében egy tengerész meghalt, többen megsebesültek. Az ukrán külügyminiszter azt mondta iráni kollégájának, hogy a csapás nem volt szándékos, és Kijev nem kíván eszkalálódni, Irán saját beszámolója szerint a hívásról — az iráni külügyminiszter mégis az ENSZ Alapokmányának megsértéseként jellemezte a támadást, kártérítést követelve, egy magas rangú iráni képviselő pedig lehetséges megtorlásra figyelmeztetett. Külön Kijev azt állítja, hogy orosz csapások egy szupermarketre hat embert öltek meg, köztük egy gyermeket, míg Moszkva azt állítja, hogy ukrán csapások négy embert öltek meg a saját oldalán.",
+    "n3.title":"Az USA folytatja a közvetlen csapásokat Irán ellen; Teherán szerint lakóépületet találtak el Qeshmen",
+    "n3.text":"Az Irán által támogatott csoportok elleni iraki csapások után az USA éjszaka célpontokat talált el Irán Hormozgan, Khuzesztán és Bushehr tartományaiban. Az USA Központi Parancsnoksága kijelentette, hogy több tucat forradalmi gárda célpontot talált el, köztük parancsnoki központokat, valamint rakéta- és drónlétesítményeket. Az iráni hatóságok szerint egy lakóépületet is eltaláltak Qeshm szigetén, a Hormuzi-szorosban, állítólag három halottal; az USA e konkrét állítást a hír megjelenésekor nem kommentálta. Szaúd-Arábia korábbi részvétele az iraki csapásokban jelentette első közvetlen bekapcsolódását a konfliktusba.",
+    "n3.flag":"POLGÁRI ÁLDOZATOKRA VONATKOZÓ ÁLLÍTÁS: KIZÁRÓLAG IRÁNI HATÓSÁGOK SZERINT, FÜGGETLENÜL NEM MEGERŐSÍTVE",
+    "n4.title":"Az amerikai szenátus új Oroszország elleni szankciócsomagról szavaz",
+    "n4.text":"Egy módosított szankciótörvény-javaslat, amely Putyin elnököt, magas rangú orosz tisztviselőket, valamint pénzügyi és energetikai intézményeket céloz, a szenátusi szavazás elé kerül, napokkal azután, hogy Ukrajna csapása egy iráni hajó ellen a Kaszpi-tengeren tovább növelte a feszültséget.",
+    "n5.title":"Az USA és Szaúd-Arábia Irán által támogatott csoportokat támad Irakban",
+    "n5.text":"Washington és Rijád közös csapásokat hajtott végre Irán-közeli milíciák ellen Irakban, amelyeket szaúdi olajlétesítmények elleni dróntámadásokkal vádolnak. Az USA szerint külön elfogott rakétákat, amelyeket csapatai ellen indítottak a térségben; Irán figyelmeztetett, hogy súlyos tévedés lenne felelőssé tenni az iraki csapásokért.",
+    "n6.title":"Trump és Netanjahu \"baráti\" tárgyalásokat folytat, míg Teherán fenntartja Hormuzzal kapcsolatos ellenőrzési álláspontját",
+    "n6.text":"Az iráni kormány megismételte szándékát, hogy továbbra is korlátozza a hajózási útvonalakat a Hormuzi-szoroson keresztül, miközben Trump amerikai elnök és Netanjahu izraeli miniszterelnök tárgyalásokat folytatott, amelyeket mindkét fél szívélyesnek nevezett, nyilvánosan bejelentett áttörés nélkül.",
+    "n7.title":"Az iráni haditengerészet visszafordít hat hajót, amelyek jogosulatlan útvonalakat próbáltak Hormuznál",
+    "n7.text":"Az iráni forradalmi gárda haditengerészete azt állította, hogy megállított és visszafordított hat hajót, amelyek a kijelölt folyosón kívül próbáltak áthaladni a Hormuzi-szoroson, figyelmeztető lövéseket adva le, az iráni állami televízió szerint.",
+    "n8.title":"Trump és Zelenszkij találkozik a Fehér Házban, miközben az ukrajnai és iráni háborúk \"összefonódnak\"",
+    "n8.text":"Zelenszkij ukrán elnök találkozott Trump elnökkel Washingtonban, miközben a szenátus felkészült az új Oroszország elleni szankciócsomagról szóló szavazásra. Elemzők megjegyezték, hogy az orosz-ukrán és az amerikai-iráni konfliktusok egyre inkább összefonódnak, napokkal Ukrajna kaszpi-tengeri hajók elleni csapása után.",
+    "timeline.footnote":"Valós, dátumozott események, saját szavainkkal újraírva a források összehasonlítása után — soha nem másolva. Nem élő frissítés; a tartalom akkor frissül, amikor új fejleményeket elemeznek és ellenőriznek.",
   },
   ga:{
     "filter.all":"Uile","filter.ua":"An Úcráin · An Rúis","filter.me":"SAM · Iosrael · An Iaráin",
@@ -1279,7 +1503,25 @@ const dict = {
     "chart.month":"Míosúil","chart.year":"Bliantúil",
     "chart.note":"Sonraí samplacha chun críche taispeántais — ní praghsanna fíora iad.",
     "country.IT":"An Iodáil","country.DE":"An Ghearmáin","country.FR":"An Fhrainc","country.ES":"An Spáinn","country.UA":"An Úcráin","country.US":"Stáit Aontaithe Mheiriceá",
-    "footer.text":"Taispeántas deartha. Is coinneálaithe áite iad an t-ábhar, na foinsí agus na praghsanna a thaispeántar: beidh foinsí fíora, infhíoraithe agus dátaithe sa leagan deiridh."
+    "footer.text":"Sonraí fíora, fíoraithe — athscríofa ó fhoinsí iolracha, le dáta agus am beacht. Clúdaíonn praghsanna breosla an 27 stát AE go léir móide na SAM. Tá nuacht ar fáil faoi láthair i mBéarla, san Iodáilis, sa Fhraincis, sa Ghearmáinis, sa Spáinnis agus sa Phortaingéilis; taispeánann teangacha eile ceannlínte Béarla fad is atá an chuid eile den chomhéadan aistrithe go hiomlán.",
+    "n1.title":"Maraíonn ionsaithe Rúiseacha ar a laghad 8 nduine san Úcráin, sroicheann Lviv",
+    "n1.text":"Bhuail ionsaithe aeir go leor réigiún Úcránach thar oíche, ag síneadh siar go Lviv agus ag cur iachall ar an bPolainn cóngarach eitleáin trodaire a sheoladh. Tháinig an t-ionsaí lá tar éis don Uachtarán Zelensky rabhadh a thabhairt go raibh ionsaí \"ollmhór\" dócha. Cháin Uachtarán na Fraince Macron an dá rud — na hionsaithe agus an sárú ar spás aeir na Polainne a tuairiscíodh.",
+    "n2.title":"Buaileann an Úcráin long atá nasctha leis an Iaráin sa Mhuir Chaisp; deir Kyiv nach raibh sé beartaithe, ach éilíonn Tehran cúiteamh mar sin féin",
+    "n2.text":"Bhuail fórsaí na hÚcráine longa sa Mhuir Chaisp a deir Kyiv a bhí ina long chogaidh Rúiseach agus lasta míleata nasctha leis an Iaráin. Deir an Iaráin gur buaileadh long shibhialta ualaithe le hiarann ina áit sin, rud a mharaigh mairnéalach amháin agus a ghortaigh roinnt eile. Dúirt aire gnóthaí eachtracha na hÚcráine lena chomhghleacaí Iaránach nach raibh an t-ionsaí beartaithe agus nach bhfuil fonn ar Kyiv géarú a dhéanamh, de réir chuntas na hIaráine féin ar an nglao — ach thug aire gnóthaí eachtracha na hIaráine \"sárú ar Chairt na Náisiún Aontaithe\" air fós, ag éileamh cúitimh, agus thug feisire sinsearach Iaránach rabhadh faoi dhíoltas féideartha. Ar leithligh, deir Kyiv gur mharaigh ionsaithe Rúiseacha ar ollmhargadh seisear duine, leanbh ina measc, agus deir Moscó gur mharaigh ionsaithe Úcránacha ceathrar duine ar a taobh féin.",
+    "n3.title":"Cuireann na SAM ionsaithe díreacha ar an Iaráin ar bun arís; deir Tehran gur buaileadh foirgneamh cónaithe ar Qeshm",
+    "n3.text":"Tar éis ionsaithe ar ghrúpaí a fhaigheann tacaíocht ón Iaráin san Iaráic, bhuail na SAM spriocanna thar oíche i gcúigí Hormozgan, Khuzestan agus Bushehr na hIaráine. Dúirt Ard-Cheannas Láir na SAM gur bhuail sé na scórtha sprioc de chuid Gharda na Réabhlóide, lena n-áirítear ionaid cheannais agus áiseanna diúracán agus drón. Deir údaráis na hIaráine gur buaileadh foirgneamh cónaithe ar oileán Qeshm freisin, i gCaolas Hormuz, agus gur maraíodh triúr de réir a gcuntais; ní raibh trácht déanta ag na SAM ar an éileamh sonrach sin nuair a foilsíodh an nuacht seo. Ba é rannpháirtíocht na hAraibe Sádaí níos luaithe in ionsaithe na hIaráice an chéad bhaint dhíreach a bhí aici leis an gcoinbhleacht.",
+    "n3.flag":"ÉILEAMH FAOI THAISMIGH SHIBHIALTA: ÚDARÁIS NA hIARÁINE AMHÁIN, GAN DEARBHÚ NEAMHSPLEÁCH",
+    "n4.title":"Seanad na SAM réidh le vótáil ar phaicéad nua smachtbhannaí i gcoinne na Rúise",
+    "n4.text":"Tá bille smachtbhannaí athbhreithnithe, atá dírithe ar an Uachtarán Putin, ar oifigigh shinsearacha Rúiseacha agus ar institiúidí airgeadais agus fuinnimh, ag dul chuig vótáil sa Seanad, laethanta tar éis d'ionsaí na hÚcráine ar long Iaránach sa Mhuir Chaisp teannas a ardú tuilleadh.",
+    "n5.title":"Buaileann na SAM agus an Araib Shádach grúpaí a fhaigheann tacaíocht ón Iaráin san Iaráic",
+    "n5.text":"Rinne Washington agus Riyadh ionsaithe comhpháirteacha ar mhílíste atá gar don Iaráin san Iaráic, a chuireann siad milleán orthu as ionsaithe dróin ar áiseanna ola Sádacha. Deir na SAM gur idircheap sí diúracáin a scaoileadh ar a cuid trúpaí sa réigiún ar leithligh; thug an Iaráin rabhadh go mbeadh sé ina mhórmheasúnú earráideach í a chur faoi mhilleán as ionsaithe na hIaráice.",
+    "n6.title":"Bíonn cainteanna \"cairdiúla\" ag Trump agus Netanyahu agus Tehran ag coinneáil a cur chuige rialaithe ar Hormuz",
+    "n6.text":"D'athdhearbhaigh rialtas na hIaráine a rún leanúint de bheith ag srianadh bealaí loingseoireachta trí Chaolas Hormuz, agus Uachtarán na SAM Trump agus Príomh-Aire Iosrael Netanyahu ag caint le chéile, rud a chuir an dá thaobh síos air mar chaidreamh cairdiúil, gan aon bhuaic fógartha go poiblí.",
+    "n7.title":"Cuireann cabhlach na hIaráine sé long ar ais a rinne iarracht bealaí neamhúdaraithe a dhéanamh trí Hormuz",
+    "n7.text":"Dúirt cabhlach Gharda Réabhlóide na hIaráine gur stad sé agus gur chuir sé sé long ar ais a rinne iarracht dul trí Chaolas Hormuz lasmuigh den chonair ainmnithe, ag scaoileadh urchair rabhaidh, de réir teilifís stáit na hIaráine.",
+    "n8.title":"Buaileann Trump agus Zelensky le chéile sa Teach Bán agus cogaí na hÚcráine agus na hIaráine ag \"teacht le chéile\"",
+    "n8.text":"Bhuail Uachtarán na hÚcráine Zelensky le hUachtarán Trump i Washington agus an Seanad ag ullmhú le vótáil ar an bpaicéad nua smachtbhannaí i gcoinne na Rúise. Thug anailísithe faoi deara go raibh coinbhleachtaí na Rúise-Úcráine agus na SAM-Iaráin ag éirí níos casta le chéile, laethanta tar éis ionsaí na hÚcráine ar longa sa Mhuir Chaisp.",
+    "timeline.footnote":"Imeachtaí fíora, dátaithe, athscríofa inár bhfocail féin tar éis foinsí a chur i gcomparáid — ní dhearnadh cóip riamh. Ní nuashonrú beo é seo; déantar an t-ábhar a nuashonrú nuair a dhéantar forbairtí nua a anailísiú agus a fhíorú.",
   },
   lv:{
     "filter.all":"Visi","filter.ua":"Ukraina · Krievija","filter.me":"ASV · Izraēla · Irāna",
@@ -1303,7 +1545,25 @@ const dict = {
     "chart.month":"Mēnesi pa mēnesim","chart.year":"Gadu pa gadam",
     "chart.note":"Parauga dati demonstrācijas nolūkos — ne reālas cenas.",
     "country.IT":"Itālija","country.DE":"Vācija","country.FR":"Francija","country.ES":"Spānija","country.UA":"Ukraina","country.US":"Amerikas Savienotās Valstis",
-    "footer.text":"Dizaina demonstrācija. Rādītais saturs, avoti un cenas ir vietturi: galīgajā versijā būs reāli, pārbaudāmi un datēti avoti."
+    "footer.text":"Reāli, pārbaudīti dati — pārrakstīti no vairākiem avotiem, ar precīzu datumu un laiku. Degvielas cenas aptver visas 27 ES dalībvalstis un ASV. Ziņas pašlaik pieejamas angļu, itāļu, franču, vācu, spāņu un portugāļu valodā; citās valodās redzami angļu virsraksti, savukārt pārējā saskarne ir pilnībā tulkota.",
+    "n1.title":"Krievijas triecieni nogalina vismaz 8 cilvēkus Ukrainā, sasniedz pat Ļvivu",
+    "n1.text":"Gaisa triecieni naktī skāra vairākus Ukrainas reģionus, izplatoties uz rietumiem līdz pat Ļvivai un liekot kaimiņvalstij Polijai pacelt gaisā iznīcinātājus. Uzbrukums notika dienu pēc tam, kad prezidents Zelenskis brīdināja par iespējamu \"masveida\" triecienu. Francijas prezidents Makrons nosodīja gan triecienus, gan ziņoto Polijas gaisa telpas pārkāpumu.",
+    "n2.title":"Ukraina uzbrūk ar Irānu saistītam kuģim Kaspijas jūrā; Kijeva sauc to par netīšu, taču Teherāna tomēr pieprasa kompensāciju",
+    "n2.text":"Ukrainas spēki uzbruka kuģiem Kaspijas jūrā, kas, pēc Kijevas teiktā, bija Krievijas kara kuģis un ar Irānu saistīta militārā krava. Irāna apgalvo, ka tā vietā tika trāpīts civilajam kuģim ar dzelzs kravu, nogalinot vienu jūrnieku un ievainojot vairākus citus. Ukrainas ārlietu ministrs sacīja savam Irānas kolēģim, ka trieciens nebija tīšs un ka Kijeva nevēlas eskalāciju, kā vēsta pati Irāna par šo sarunu, — taču Irānas ārlietu ministrs to tik un tā nosauca par ANO Statūtu pārkāpumu, pieprasot kompensāciju, un augsta ranga Irānas deputāts brīdināja par iespējamu atriebību. Atsevišķi Kijeva apgalvo, ka Krievijas triecieni lielveikalam nogalināja sešus cilvēkus, tostarp bērnu, savukārt Maskava apgalvo, ka Ukrainas triecieni nogalināja četrus cilvēkus tās pusē.",
+    "n3.title":"ASV atsāk tiešus uzbrukumus Irānai; Teherāna paziņo, ka trāpīts dzīvojamai ēkai Kešmā",
+    "n3.text":"Pēc uzbrukumiem Irānas atbalstītām grupām Irākā, ASV naktī trāpīja mērķiem Irānas Hormozganas, Huzestānas un Bušehras provincēs. ASV Centrālā pavēlniecība paziņoja, ka trāpīts vairākiem desmitiem Revolucionārās gvardes mērķu, tostarp vadības centriem un raķešu un droņu iekārtām. Irānas varas iestādes apgalvo, ka trāpīts arī dzīvojamai ēkai Kešmas salā, Hormuza šaurumā, iespējams, nogalinot trīs cilvēkus; ASV šī ziņojuma sagatavošanas brīdī nebija komentējusi šo konkrēto apgalvojumu. Saūda Arābijas iepriekšējā dalība Irākas triecienos iezīmēja tās pirmo tiešo iesaisti konfliktā.",
+    "n3.flag":"APGALVOJUMS PAR CIVILIEM UPURIEM: TIKAI IRĀNAS VARAS IESTĀDES, NAV NEATKARĪGI APSTIPRINĀTS",
+    "n4.title":"ASV Senāts gatavojas balsot par jaunu sankciju paketi pret Krieviju",
+    "n4.text":"Pārskatīts sankciju likumprojekts, kas vērsts pret prezidentu Putinu, augstiem Krievijas amatpersonām, kā arī finanšu un enerģētikas iestādēm, virzās uz balsojumu Senātā, dienas pēc tam, kad Ukrainas uzbrukums Irānas kuģim Kaspijas jūrā vēl vairāk saasināja spriedzi.",
+    "n5.title":"ASV un Saūda Arābija uzbrūk Irānas atbalstītām grupām Irākā",
+    "n5.text":"Vašingtona un Rijāda veica kopīgus uzbrukumus ar Irānu saistītām milicijām Irākā, kuras tās vaino droniem uzbrūkot Saūda Arābijas naftas objektiem. ASV norāda, ka atsevišķi pārtvēra raķetes, kas izšautas pret tās spēkiem reģionā; Irāna brīdināja, ka tās vainošana Irākas uzbrukumos būtu nopietna kļūda.",
+    "n6.title":"Tramps un Netanjahu risina \"draudzīgas\" sarunas, Teherānai saglabājot kontroles pieeju Hormuzas šaurumam",
+    "n6.text":"Irānas valdība atkārtoti apstiprināja nodomu turpināt ierobežot kuģošanas ceļus caur Hormuzas šaurumu, kamēr ASV prezidents Tramps un Izraēlas premjerministrs Netanjahu risināja sarunas, ko abas puses raksturoja kā sirsnīgas, bez publiski paziņota izrāviena.",
+    "n7.title":"Irānas flote atgriež sešus kuģus, kas mēģināja izmantot neatļautus maršrutus Hormuzā",
+    "n7.text":"Irānas Revolucionārās gvardes flote paziņoja, ka apturējusi un atgriezusi sešus kuģus, kas mēģinājuši šķērsot Hormuzas šaurumu ārpus noteiktā koridora, izšaujot brīdinājuma šāvienus, ziņo Irānas valsts televīzija.",
+    "n8.title":"Tramps un Zelenskis tiekas Baltajā namā, kamēr Ukrainas un Irānas kari \"saplūst\"",
+    "n8.text":"Ukrainas prezidents Zelenskis tikās ar prezidentu Trampu Vašingtonā, kamēr Senāts gatavojās balsot par jauno sankciju paketi pret Krieviju. Analītiķi norādīja, ka Krievijas–Ukrainas un ASV–Irānas konflikti arvien vairāk savijas, dienas pēc Ukrainas uzbrukuma kuģiem Kaspijas jūrā.",
+    "timeline.footnote":"Reāli, datēti notikumi, pārrakstīti mūsu pašu vārdiem pēc avotu salīdzināšanas — nekad nekopēti. Šis nav tiešraides atjauninājums; saturs tiek atjaunināts, kad tiek analizētas un pārbaudītas jaunas norises.",
   },
   lt:{
     "filter.all":"Visi","filter.ua":"Ukraina · Rusija","filter.me":"JAV · Izraelis · Iranas",
@@ -1327,7 +1587,25 @@ const dict = {
     "chart.month":"Mėnuo po mėnesio","chart.year":"Metai po metų",
     "chart.note":"Pavyzdiniai duomenys demonstravimo tikslais — ne tikros kainos.",
     "country.IT":"Italija","country.DE":"Vokietija","country.FR":"Prancūzija","country.ES":"Ispanija","country.UA":"Ukraina","country.US":"Jungtinės Valstijos",
-    "footer.text":"Dizaino demonstracija. Rodomas turinys, šaltiniai ir kainos yra vietos rezervavimo elementai: galutinėje versijoje bus tikri, patikrinami ir datuoti šaltiniai."
+    "footer.text":"Tikri, patikrinti duomenys — perrašyti iš kelių šaltinių, nurodant tikslią datą ir laiką. Kuro kainos apima visas 27 ES valstybes nares ir JAV. Naujienos šiuo metu pasiekiamos anglų, italų, prancūzų, vokiečių, ispanų ir portugalų kalbomis; kitomis kalbomis rodomos angliškos antraštės, o likusi sąsaja yra visiškai išversta.",
+    "n1.title":"Rusijos smūgiai nužudo mažiausiai 8 žmones Ukrainoje, pasiekia Lvivą",
+    "n1.text":"Oro antskrydžiai per naktį smogė keliems Ukrainos regionams, plisdami į vakarus iki pat Lvivo ir privertė kaimyninę Lenkiją pakelti naikintuvus. Ataka įvyko dieną po to, kai prezidentas Zelenskis įspėjo apie tikėtiną \"masinį\" smūgį. Prancūzijos prezidentas Macronas pasmerkė tiek smūgius, tiek pranešamą Lenkijos oro erdvės pažeidimą.",
+    "n2.title":"Ukraina smogia su Iranu susijusiam laivui Kaspijos jūroje; Kyjivas vadina tai netyčiniu, tačiau Teheranas vis tiek reikalauja kompensacijos",
+    "n2.text":"Ukrainos pajėgos smogė laivams Kaspijos jūroje, kurie, Kyjivo teigimu, buvo Rusijos karo laivas ir su Iranu susijęs karinis krovinys. Iranas teigia, kad vietoj to buvo pataikyta į civilinį laivą, gabenusį geležį, dėl ko žuvo vienas jūreivis ir keli kiti sužeisti. Ukrainos užsienio reikalų ministras savo Irano kolegai pasakė, kad smūgis nebuvo tyčinis ir kad Kyjivas nenori eskalacijos, remiantis paties Irano pateiktu pokalbio aprašymu, — tačiau Irano užsienio reikalų ministras vis tiek pavadino tai JT Chartijos pažeidimu ir pareikalavo kompensacijos, o aukšto rango Irano parlamentaras įspėjo apie galimą kerštą. Atskirai Kyjivas teigia, kad Rusijos smūgiai prekybos centrui nužudė šešis žmones, įskaitant vaiką, o Maskva teigia, kad Ukrainos smūgiai nužudė keturis žmones jos pusėje.",
+    "n3.title":"JAV atnaujina tiesioginius smūgius Iranui; Teheranas teigia, kad Qeshm saloje pataikyta į gyvenamąjį pastatą",
+    "n3.text":"Po smūgių Irano remiamoms grupuotėms Irake, JAV per naktį smogė taikiniams Irano Hormozgano, Chuzestano ir Bušehro provincijose. JAV centrinė vadovybė pranešė, kad pataikė į kelias dešimtis Revoliucinės gvardijos taikinių, įskaitant vadavietes bei raketų ir dronų įrenginius. Irano valdžia teigia, kad taip pat pataikyta į gyvenamąjį pastatą Qeshm saloje, Ormuzo sąsiauryje, esą žuvus trims žmonėms; JAV šio konkretaus teiginio šios naujienos paskelbimo metu nekomentavo. Ankstesnis Saudo Arabijos dalyvavimas smūgiuose Irake pažymėjo jos pirmąjį tiesioginį įsitraukimą į konfliktą.",
+    "n3.flag":"TEIGINYS APIE CIVILIŲ AUKAS: TIK IRANO VALDŽIOS TEIGIMU, NEPRIKLAUSOMAI NEPATVIRTINTA",
+    "n4.title":"JAV Senatas ruošiasi balsuoti dėl naujo sankcijų Rusijai paketo",
+    "n4.text":"Peržiūrėtas sankcijų įstatymo projektas, nukreiptas prieš prezidentą Putiną, aukšto rango Rusijos pareigūnus bei finansų ir energetikos institucijas, artėja prie balsavimo Senate, praėjus kelioms dienoms po to, kai Ukrainos smūgis Irano laivui Kaspijos jūroje dar labiau padidino įtampą.",
+    "n5.title":"JAV ir Saudo Arabija smogia Irano remiamoms grupuotėms Irake",
+    "n5.text":"Vašingtonas ir Rijadas surengė bendrus smūgius su Iranu susijusioms grupuotėms Irake, kurias kaltina dronų atakomis prieš Saudo Arabijos naftos objektus. JAV teigia atskirai perėmusios raketas, paleistas prieš jos pajėgas regione; Iranas įspėjo, kad jo kaltinimas dėl smūgių Irake būtų rimta klaida.",
+    "n6.title":"Trumpas ir Netanyahu veda \"draugiškus\" pokalbius, Teheranui išlaikant savo kontrolės poziciją dėl Ormuzo",
+    "n6.text":"Irano vyriausybė pakartojo ketinimą toliau riboti laivybos maršrutus per Ormuzo sąsiaurį, tuo tarpu JAV prezidentas Trumpas ir Izraelio ministras pirmininkas Netanyahu vedė pokalbius, kuriuos abi pusės apibūdino kaip nuoširdžius, be viešai paskelbto proveržio.",
+    "n7.title":"Irano karinis jūrų laivynas grąžina šešis laivus, bandžiusius nesankcionuotus maršrutus Ormuze",
+    "n7.text":"Irano Revoliucinės gvardijos karinis jūrų laivynas teigė sustabdęs ir grąžinęs šešis laivus, bandžiusius plaukti per Ormuzo sąsiaurį už nustatyto koridoriaus ribų, paleidus įspėjamuosius šūvius, praneša Irano valstybinė televizija.",
+    "n8.title":"Trumpas ir Zelenskis susitinka Baltuosiuose rūmuose, Ukrainos ir Irano karams \"susiliejant\"",
+    "n8.text":"Ukrainos prezidentas Zelenskis susitiko su prezidentu Trumpu Vašingtone, Senatui besiruošiant balsuoti dėl naujo sankcijų Rusijai paketo. Analitikai pastebėjo, kad Rusijos-Ukrainos ir JAV-Irano konfliktai vis labiau susipina, praėjus kelioms dienoms po Ukrainos smūgio laivams Kaspijos jūroje.",
+    "timeline.footnote":"Tikri, datuoti įvykiai, perrašyti savais žodžiais palyginus šaltinius — niekada nenukopijuoti. Tai nėra tiesioginis atnaujinimas; turinys atnaujinamas, kai išanalizuojami ir patvirtinami nauji įvykiai.",
   },
   mt:{
     "filter.all":"Kollha","filter.ua":"L-Ukrajna · Ir-Russja","filter.me":"L-Istati Uniti · Israel · L-Iran",
@@ -1351,7 +1629,25 @@ const dict = {
     "chart.month":"Xahar b'xahar","chart.year":"Sena b'sena",
     "chart.note":"Dejta ta' eżempju għal skopijiet ta' dimostrazzjoni — mhumiex prezzijiet reali.",
     "country.IT":"L-Italja","country.DE":"Il-Ġermanja","country.FR":"Franza","country.ES":"Spanja","country.UA":"L-Ukrajna","country.US":"L-Istati Uniti",
-    "footer.text":"Dimostrazzjoni tad-disinn. Il-kontenut, is-sorsi u l-prezzijiet murija huma postijiet riżervati: il-verżjoni finali jkollha sorsi reali, verifikabbli u datati."
+    "footer.text":"Dejta reali u vverifikata — miktuba mill-ġdid minn diversi sorsi, bid-data u l-ħin eżatti. Il-prezzijiet tal-fjuwil ikopru s-27 stat membru tal-UE kollha flimkien mal-Istati Uniti. L-aħbarijiet bħalissa disponibbli bl-Ingliż, it-Taljan, il-Franċiż, il-Ġermaniż, l-Ispanjol u l-Portugiż; lingwi oħra juru titli bl-Ingliż filwaqt li l-bqija tal-interfaċċa hija tradotta għal kollox.",
+    "n1.title":"Attakki Russi joqtlu mill-inqas 8 persuni fl-Ukrajna, jilħqu sa Lviv",
+    "n1.text":"Attakki mill-ajru laqtu diversi reġjuni Ukreni matul il-lejl, jestendu lejn il-punent sa Lviv u ġiegħlu lill-Polonja ġara ttella' ajruplani tal-ġlied. L-attakk sar jum wara li l-President Zelensky wissa li attakk \"massiv\" kien probabbli. Il-President Franċiż Macron ikkundanna kemm l-attakki kif ukoll il-ksur irrappurtat tal-ispazju tal-ajru Pollakk.",
+    "n2.title":"L-Ukrajna tolqot vapur marbut mal-Iran fil-Baħar Kaspju; Kyiv tgħid li ma kienx intenzjonat, iżda Teheran xorta titlob kumpens",
+    "n2.text":"Il-forzi Ukreni laqtu vapuri fil-Baħar Kaspju li, skont Kyiv, kienu vapur tal-gwerra Russu u tagħbija militari marbuta mal-Iran. L-Iran jgħid li minflok intlaqat vapur ċivili mgħobbi bil-ħadid, li qatel baħri wieħed u ġiegħel diversi oħrajn jindarbu. Il-Ministru tal-Affarijiet Barranin Ukren qal lill-kontroparti Iranjan tiegħu li l-attakk ma kienx intenzjonat u li Kyiv ma tridx tiskala s-sitwazzjoni, skont ir-rakkont tal-Iran stess tas-sejħa — iżda l-Ministru tal-Affarijiet Barranin Iranjan xorta waħda sejjaħlu ksur tal-Karta tan-NU, u talab kumpens, filwaqt li membru parlamentari Iranjan għoli wissa dwar possibbiltà ta' tpattija. Separatament, Kyiv tgħid li attakki Russi fuq supermarket qatlu sitt persuni, fosthom tifel jew tifla, filwaqt li Moska tgħid li attakki Ukreni qatlu erba' persuni fuq in-naħa tagħha.",
+    "n3.title":"L-Istati Uniti jerġgħu jibdew attakki diretti fuq l-Iran; Teheran tgħid li ntlaqat bini residenzjali f'Qeshm",
+    "n3.text":"Wara attakki fuq gruppi appoġġjati mill-Iran fl-Iraq, l-Istati Uniti laqtu matul il-lejl siti fil-provinċji Iranjani ta' Hormozgan, Khuzestan u Bushehr. Il-Kmand Ċentrali tal-Istati Uniti qal li laqat għexieren ta' miri tal-Gwardja Rivoluzzjonarja, inklużi ċentri ta' kmand u faċilitajiet tal-missili u tad-droni. L-awtoritajiet Iranjani jgħidu li ntlaqat ukoll bini residenzjali fuq il-gżira ta' Qeshm, fl-Istrett ta' Hormuz, u allegatament qatel tliet persuni; l-Istati Uniti ma kinux ikkummentaw dwar dan l-allegazzjoni speċifika fil-mument ta' din l-aħbar. Il-parteċipazzjoni preċedenti tal-Arabja Sawdija fl-attakki fl-Iraq immarkat l-ewwel involviment dirett tagħha fil-kunflitt.",
+    "n3.flag":"ALLEGAZZJONI TA' VITTMI ĊIVILI: L-AWTORITAJIET IRANJANI BISS, MHUX IKKONFERMATA INDIPENDENTEMENT",
+    "n4.title":"Is-Senat tal-Istati Uniti lest jivvota dwar pakkett ġdid ta' sanzjonijiet kontra r-Russja",
+    "n4.text":"Abbozz ta' liġi ta' sanzjonijiet rivedut, immirat lejn il-President Putin, uffiċjali Russi għolja, u istituzzjonijiet finanzjarji u tal-enerġija, sejjer għal vot fis-Senat, ftit jiem wara li l-attakk tal-Ukrajna fuq vapur Iranjan fil-Baħar Kaspju żied aktar it-tensjonijiet.",
+    "n5.title":"L-Istati Uniti u l-Arabja Sawdija jattakkaw gruppi appoġġjati mill-Iran fl-Iraq",
+    "n5.text":"Washington u Riyadh wettqu attakki konġunti kontra milizzji qrib tal-Iran fl-Iraq, li huma jakkużaw għal attakki bid-droni fuq faċilitajiet taż-żejt Sawditi. L-Istati Uniti jgħidu li separatament interċettaw missili sparati lejn it-truppi tagħha fir-reġjun; l-Iran wissa li jekk tinżamm responsabbli għall-attakki fl-Iraq, dan ikun żball serju ta' kalkolu.",
+    "n6.title":"Trump u Netanyahu jżommu taħditiet \"amikevoli\" filwaqt li Teheran iżomm l-approċċ ta' kontroll tagħha fuq Hormuz",
+    "n6.text":"Il-gvern Iranjan tenna l-intenzjoni tiegħu li jkompli jirrestrinġi r-rotot tan-navigazzjoni permezz tal-Istrett ta' Hormuz, filwaqt li l-President tal-Istati Uniti Trump u l-Prim Ministru Iżraeljan Netanyahu żammew taħditiet li ż-żewġ naħat iddeskrivew bħala kordjali, mingħajr ebda avvanz imħabbar pubblikament.",
+    "n7.title":"Il-baħri Iranjan itenni lura sitt vapuri li ppruvaw rotti mhux awtorizzati f'Hormuz",
+    "n7.text":"Il-baħri tal-Gwardja Rivoluzzjonarja Iranjana qal li waqqaf u tenna lura sitt vapuri li ppruvaw jgħaddu mill-Istrett ta' Hormuz barra mill-kurrudur indikat, u spara tiri ta' twissija, skont it-televiżjoni tal-istat Iranjan.",
+    "n8.title":"Trump u Zelensky jiltaqgħu fid-Dar il-Bajda hekk kif il-gwerer tal-Ukrajna u tal-Iran \"jingħaqdu\"",
+    "n8.text":"Il-President Ukren Zelensky iltaqa' mal-President Trump f'Washington hekk kif is-Senat kien qed jitħejja jivvota dwar il-pakkett ġdid ta' sanzjonijiet kontra r-Russja. L-analisti nnutaw li l-kunflitti bejn ir-Russja u l-Ukrajna u bejn l-Istati Uniti u l-Iran qed isiru dejjem aktar marbuta, ftit jiem wara l-attakk tal-Ukrajna fuq vapuri fil-Baħar Kaspju.",
+    "timeline.footnote":"Avvenimenti reali u ddatati, miktuba mill-ġdid bi kliemna stess wara li qabblu s-sorsi — qatt ikkupjati. Din mhijiex aġġornament dirett; il-kontenut jiġi aġġornat meta l-iżviluppi l-ġodda jiġu analizzati u vverifikati.",
   },
   sk:{
     "filter.all":"Všetko","filter.ua":"Ukrajina · Rusko","filter.me":"USA · Izrael · Irán",
@@ -1375,7 +1671,25 @@ const dict = {
     "chart.month":"Mesiac po mesiaci","chart.year":"Rok po roku",
     "chart.note":"Ukážkové údaje na demonštračné účely — nejde o skutočné ceny.",
     "country.IT":"Taliansko","country.DE":"Nemecko","country.FR":"Francúzsko","country.ES":"Španielsko","country.UA":"Ukrajina","country.US":"Spojené štáty",
-    "footer.text":"Návrhová ukážka. Zobrazený obsah, zdroje a ceny sú zástupné: finálna verzia bude obsahovať skutočné, overiteľné a datované zdroje."
+    "footer.text":"Skutočné, overené údaje — prepísané z viacerých zdrojov, s presným dátumom a časom. Ceny palív pokrývajú všetkých 27 členských štátov EÚ a USA. Správy sú momentálne dostupné v angličtine, taliančine, francúzštine, nemčine, španielčine a portugalčine; ostatné jazyky zobrazujú anglické titulky, zatiaľ čo zvyšok rozhrania je plne preložený.",
+    "n1.title":"Ruské útoky zabíjajú najmenej 8 ľudí na Ukrajine, siahajú až po Ľvov",
+    "n1.text":"Letecké útoky počas noci zasiahli viacero ukrajinských regiónov a rozšírili sa na západ až po Ľvov, čo prinútilo susedné Poľsko vyslať stíhačky. Útok prišiel deň po tom, čo prezident Zelenskyj varoval pred pravdepodobným \"masívnym\" úderom. Francúzsky prezident Macron odsúdil útoky aj nahlásené porušenie poľského vzdušného priestoru.",
+    "n2.title":"Ukrajina zasiahla loď spojenú s Iránom v Kaspickom mori; Kyjev hovorí o nezámernom čine, Teherán napriek tomu žiada odškodnenie",
+    "n2.text":"Ukrajinské sily zasiahli plavidlá v Kaspickom mori, o ktorých Kyjev tvrdí, že išlo o ruskú vojnovú loď a vojenský náklad spojený s Iránom. Irán tvrdí, že namiesto toho bola zasiahnutá civilná loď naložená železom, pričom zahynul jeden námorník a niekoľko ďalších bolo zranených. Ukrajinský minister zahraničia povedal svojmu iránskemu partnerovi, že útok nebol zámerný a že Kyjev nechce eskaláciu, podľa vlastného opisu telefonátu zo strany Iránu — iránsky minister zahraničia to však napriek tomu označil za porušenie Charty OSN a žiadal odškodnenie, pričom vysokopostavený iránsky poslanec varoval pred možnou odvetou. Kyjev osobitne tvrdí, že ruské útoky na supermarket zabili šesť ľudí vrátane dieťaťa, zatiaľ čo Moskva tvrdí, že ukrajinské útoky zabili štyroch ľudí na jej strane.",
+    "n3.title":"USA obnovujú priame útoky na Irán; Teherán tvrdí, že bola zasiahnutá obytná budova na ostrove Qeshm",
+    "n3.text":"Po útokoch na Iránom podporované skupiny v Iraku USA počas noci zasiahli ciele v iránskych provinciách Hormozgán, Chúzestán a Búšehr. Americké centrálne velenie uviedlo, že zasiahlo desiatky cieľov Revolučnej gardy vrátane veliteľských centier a raketových a dronových zariadení. Iránske úrady tvrdia, že bola zasiahnutá aj obytná budova na ostrove Qeshm v Hormuzskom prielive, údajne s tromi mŕtvymi; USA sa k tomuto konkrétnemu tvrdeniu v čase zverejnenia tejto správy nevyjadrili. Skoršia účasť Saudskej Arábie na útokoch v Iraku znamenala jej prvé priame zapojenie do konfliktu.",
+    "n3.flag":"TVRDENIE O CIVILNÝCH OBETIACH: LEN IRÁNSKE ÚRADY, NEZÁVISLE NEPOTVRDENÉ",
+    "n4.title":"Senát USA sa chystá hlasovať o novom balíku sankcií voči Rusku",
+    "n4.text":"Upravený návrh sankčného zákona zameraný na prezidenta Putina, vysokých ruských predstaviteľov a finančné a energetické inštitúcie smeruje k hlasovaniu v Senáte, dni po tom, čo ukrajinský útok na iránsku loď v Kaspickom mori ďalej zvýšil napätie.",
+    "n5.title":"USA a Saudská Arábia útočia na Iránom podporované skupiny v Iraku",
+    "n5.text":"Washington a Rijád vykonali spoločné útoky proti milíciám spriazneným s Iránom v Iraku, ktoré obviňujú z dronových útokov na saudské ropné zariadenia. USA uvádzajú, že samostatne zachytili rakety vypálené na ich jednotky v regióne; Irán varoval, že jeho obvinenie z útokov v Iraku by bolo vážnym omylom.",
+    "n6.title":"Trump a Netanjahu vedú \"priateľské\" rozhovory, zatiaľ čo Teherán trvá na svojom prístupe kontroly nad Hormuzom",
+    "n6.text":"Iránska vláda zopakovala svoj zámer naďalej obmedzovať lodné trasy cez Hormuzský prieliv, zatiaľ čo prezident USA Trump a izraelský premiér Netanjahu viedli rozhovory, ktoré obe strany označili za srdečné, bez verejne oznámeného prielomu.",
+    "n7.title":"Iránske námorníctvo zahnalo späť šesť lodí, ktoré sa pokúsili o neschválené trasy cez Hormuz",
+    "n7.text":"Námorníctvo iránskej Revolučnej gardy uviedlo, že zastavilo a zahnalo späť šesť lodí, ktoré sa pokúšali preplávať Hormuzským prielivom mimo vyznačeného koridoru, pričom vypálilo varovné výstrely, podľa iránskej štátnej televízie.",
+    "n8.title":"Trump a Zelenskyj sa stretávajú v Bielom dome, zatiaľ čo sa vojny na Ukrajine a v Iráne \"prelínajú\"",
+    "n8.text":"Ukrajinský prezident Zelenskyj sa stretol s prezidentom Trumpom vo Washingtone, zatiaľ čo sa Senát pripravoval hlasovať o novom sankčnom balíku voči Rusku. Analytici poznamenali, že konflikty Rusko-Ukrajina a USA-Irán sa čoraz viac prelínajú, dni po ukrajinskom útoku na plavidlá v Kaspickom mori.",
+    "timeline.footnote":"Skutočné, datované udalosti, prepísané vlastnými slovami po porovnaní zdrojov — nikdy nekopírované. Nejde o živú aktualizáciu; obsah sa obnovuje, keď sú analyzované a overené nové udalosti.",
   },
   sl:{
     "filter.all":"Vse","filter.ua":"Ukrajina · Rusija","filter.me":"ZDA · Izrael · Iran",
@@ -1399,7 +1713,25 @@ const dict = {
     "chart.month":"Mesec za mesecem","chart.year":"Leto za letom",
     "chart.note":"Primer podatkov za predstavitvene namene — ne gre za resnične cene.",
     "country.IT":"Italija","country.DE":"Nemčija","country.FR":"Francija","country.ES":"Španija","country.UA":"Ukrajina","country.US":"Združene države",
-    "footer.text":"Predstavitev oblikovanja. Prikazana vsebina, viri in cene so rezervirana mesta: končna različica bo vsebovala resnične, preverljive in datirane vire."
+    "footer.text":"Resnični, preverjeni podatki — prepisani iz več virov, z natančnim datumom in časom. Cene goriva pokrivajo vseh 27 držav članic EU in ZDA. Novice so trenutno na voljo v angleščini, italijanščini, francoščini, nemščini, španščini in portugalščini; drugi jeziki prikazujejo angleške naslove, medtem ko je preostali vmesnik v celoti preveden.",
+    "n1.title":"Ruski napadi ubijejo najmanj 8 ljudi v Ukrajini, segajo vse do Lvova",
+    "n1.text":"Zračni napadi so čez noč prizadeli več ukrajinskih regij in se razširili na zahod vse do Lvova, kar je sosednjo Poljsko prisililo, da je v zrak poslala lovce. Napad je sledil dan po tem, ko je predsednik Zelenski opozoril na verjeten \"množičen\" udar. Francoski predsednik Macron je obsodil tako napade kot tudi domnevno kršitev poljskega zračnega prostora.",
+    "n2.title":"Ukrajina napade z Iranom povezano ladjo na Kaspijskem jezeru; Kijev pravi, da je bilo nenamerno, Teheran pa vseeno zahteva odškodnino",
+    "n2.text":"Ukrajinske sile so napadle plovila na Kaspijskem jezeru, za katera Kijev trdi, da so bila ruska vojaška ladja in z Iranom povezan vojaški tovor. Iran trdi, da je bila namesto tega zadeta civilna ladja, natovorjena z železom, pri čemer je umrl en mornar, več drugih pa je bilo ranjenih. Ukrajinski zunanji minister je iranskemu kolegu povedal, da napad ni bil namerski in da si Kijev ne želi eskalacije, kot izhaja iz lastnega poročila Irana o tem klicu — vendar je iranski zunanji minister napad kljub temu označil za kršitev Ustanovne listine ZN in zahteval odškodnino, visoki iranski poslanec pa je opozoril na morebitno povračilo. Ločeno Kijev trdi, da so ruski napadi na supermarket ubili šest ljudi, med njimi otroka, medtem ko Moskva trdi, da so ukrajinski napadi ubili štiri ljudi na njeni strani.",
+    "n3.title":"ZDA nadaljujejo z neposrednimi napadi na Iran; Teheran pravi, da je bila zadeta stanovanjska stavba na otoku Qeshm",
+    "n3.text":"Po napadih na skupine, ki jih podpira Iran, v Iraku so ZDA čez noč napadle cilje v iranskih pokrajinah Hormozgan, Khuzestan in Bušehr. Centralno poveljstvo ZDA je sporočilo, da je zadelo na desetine ciljev Revolucionarne garde, vključno s poveljniškimi središči ter raketnimi in dronskimi napravami. Iranske oblasti trdijo, da je bila zadeta tudi stanovanjska stavba na otoku Qeshm v Hormuški ožini, domnevno s tremi smrtnimi žrtvami; ZDA ob objavi te novice te konkretne trditve niso komentirale. Predhodno sodelovanje Savdske Arabije pri napadih v Iraku je pomenilo njeno prvo neposredno vpletenost v spopad.",
+    "n3.flag":"TRDITEV O CIVILNIH ŽRTVAH: SAMO IRANSKE OBLASTI, NI NEODVISNO POTRJENO",
+    "n4.title":"Senat ZDA se pripravlja na glasovanje o novem paketu sankcij Rusiji",
+    "n4.text":"Popravljen predlog zakona o sankcijah, usmerjen proti predsedniku Putinu, visokim ruskim uradnikom ter finančnim in energetskim institucijam, gre na glasovanje v Senatu, dni po tem, ko je ukrajinski napad na iransko ladjo na Kaspijskem jezeru še dodatno povečal napetosti.",
+    "n5.title":"ZDA in Savdska Arabija napadata skupine, ki jih podpira Iran, v Iraku",
+    "n5.text":"Washington in Riad sta izvedla skupne napade na milice, blizu Iranu, v Iraku, ki jih obtožujeta dronskih napadov na savdske naftne objekte. ZDA pravijo, da so ločeno prestregle rakete, izstreljene na njihove sile v regiji; Iran je opozoril, da bi bilo pripisovanje odgovornosti zanj za napade v Iraku resna napačna presoja.",
+    "n6.title":"Trump in Netanjahu vodita \"prijateljske\" pogovore, medtem ko Teheran ohranja svoj nadzorni pristop do Hormuza",
+    "n6.text":"Iranska vlada je ponovila namero, da bo še naprej omejevala plovne poti skozi Hormuško ožino, medtem ko sta predsednik ZDA Trump in izraelski premier Netanjahu vodila pogovore, ki sta jih obe strani opisali kot srčne, brez javno napovedanega preboja.",
+    "n7.title":"Iranska mornarica zavrne šest ladij, ki so poskušale nedovoljene poti skozi Hormuz",
+    "n7.text":"Mornarica iranske Revolucionarne garde je sporočila, da je ustavila in zavrnila šest ladij, ki so poskušale pluti skozi Hormuško ožino zunaj določenega koridorja, pri čemer je izstrelila opozorilne strele, po poročanju iranske državne televizije.",
+    "n8.title":"Trump in Zelenski se srečata v Beli hiši, medtem ko se vojni v Ukrajini in Iranu \"prepletata\"",
+    "n8.text":"Ukrajinski predsednik Zelenski se je srečal s predsednikom Trumpom v Washingtonu, medtem ko se je Senat pripravljal na glasovanje o novem paketu sankcij Rusiji. Analitiki so opozorili, da se spopada Rusija-Ukrajina in ZDA-Iran vse bolj prepletata, dni po ukrajinskem napadu na plovila na Kaspijskem jezeru.",
+    "timeline.footnote":"Resnični, datirani dogodki, prepisani z lastnimi besedami po primerjavi virov — nikoli kopirani. To ni sprotna posodobitev; vsebina se osveži, ko so novi dogodki analizirani in potrjeni.",
   },
   sv:{
     "filter.all":"Alla","filter.ua":"Ukraina · Ryssland","filter.me":"USA · Israel · Iran",
@@ -1423,24 +1755,129 @@ const dict = {
     "chart.month":"Månad för månad","chart.year":"År för år",
     "chart.note":"Exempeldata i demonstrationssyfte — inte verkliga priser.",
     "country.IT":"Italien","country.DE":"Tyskland","country.FR":"Frankrike","country.ES":"Spanien","country.UA":"Ukraina","country.US":"USA",
-    "footer.text":"Designdemo. Visat innehåll, källor och priser är platshållare: slutversionen kommer att innehålla verkliga, verifierbara och daterade källor."
+    "footer.text":"Verkliga, verifierade data — omskrivna från flera källor, med exakt datum och tid. Bränslepriserna täcker alla 27 EU-länder plus USA. Nyheter finns för närvarande på engelska, italienska, franska, tyska, spanska och portugisiska; övriga språk visar engelska rubriker medan resten av gränssnittet är fullt översatt.",
+    "n1.title":"Ryska attacker dödar minst 8 personer i Ukraina, når ända till Lviv",
+    "n1.text":"Flyganfall träffade flera ukrainska regioner under natten och spred sig västerut ända till Lviv, vilket tvingade grannlandet Polen att skicka upp jaktplan. Attacken kom en dag efter att president Zelenskyj varnat för en trolig \"massiv\" attack. Frankrikes president Macron fördömde både attackerna och den rapporterade kränkningen av polskt luftrum.",
+    "n2.title":"Ukraina attackerar Iran-kopplat fartyg i Kaspiska havet; Kiev kallar det oavsiktligt, Teheran kräver ändå ersättning",
+    "n2.text":"Ukrainska styrkor attackerade fartyg i Kaspiska havet som enligt Kiev var ett ryskt örlogsfartyg och Iran-kopplad militärlast. Iran säger att det i stället var ett civilt fartyg lastat med järn som träffades, vilket dödade en sjöman och skadade flera andra. Ukrainas utrikesminister sa till sin iranska motpart att attacken inte var avsiktlig och att Kiev inte vill trappa upp konflikten, enligt Irans egen redogörelse för samtalet — men Irans utrikesminister kallade det ändå ett brott mot FN-stadgan och krävde ersättning, och en högt uppsatt iransk parlamentsledamot varnade för möjlig vedergällning. Separat säger Kiev att ryska attacker mot en stormarknad dödade sex personer, däribland ett barn, medan Moskva säger att ukrainska attacker dödade fyra personer på dess sida.",
+    "n3.title":"USA återupptar direkta attacker mot Iran; Teheran säger att en bostadsbyggnad träffades på Qeshm",
+    "n3.text":"Efter attacker mot Iranstödda grupper i Irak träffade USA under natten mål i de iranska provinserna Hormozgan, Khuzestan och Bushehr. USA:s centralkommando uppgav att man träffat dussintals mål tillhörande Revolutionsgardet, inklusive kommandocentraler samt robot- och droninstallationer. Iranska myndigheter hävdar att även en bostadsbyggnad på ön Qeshm, i Hormuzsundet, träffades, med uppgivet tre döda; USA hade inte kommenterat detta specifika påstående vid tidpunkten för denna nyhet. Saudiarabiens tidigare deltagande i attackerna i Irak markerade landets första direkta inblandning i konflikten.",
+    "n3.flag":"PÅSTÅENDE OM CIVILA OFFER: ENDAST FRÅN IRANSKA MYNDIGHETER, INTE OBEROENDE BEKRÄFTAT",
+    "n4.title":"USA:s senat redo att rösta om nytt sanktionspaket mot Ryssland",
+    "n4.text":"Ett reviderat sanktionslagförslag riktat mot president Putin, höga ryska tjänstemän samt finans- och energiinstitutioner går till omröstning i senaten, dagar efter att Ukrainas attack mot ett iranskt fartyg i Kaspiska havet ytterligare ökat spänningarna.",
+    "n5.title":"USA och Saudiarabien attackerar Iranstödda grupper i Irak",
+    "n5.text":"Washington och Riyadh genomförde gemensamma attacker mot Iran-närstående miliser i Irak, som de anklagar för droneattacker mot saudiska oljeanläggningar. USA säger att man separat avvärjt robotar avfyrade mot dess trupper i regionen; Iran varnade för att det skulle vara ett allvarligt felbedömande att hålla landet ansvarigt för attackerna i Irak.",
+    "n6.title":"Trump och Netanyahu för \"vänskapliga\" samtal medan Teheran behåller sin kontrollinriktning mot Hormuz",
+    "n6.text":"Irans regering upprepade sin avsikt att fortsätta begränsa sjöfartsrutterna genom Hormuzsundet, medan USA:s president Trump och Israels premiärminister Netanyahu förde samtal som båda parter beskrev som hjärtliga, utan något offentligt tillkännagivet genombrott.",
+    "n7.title":"Irans flotta vänder tillbaka sex fartyg som försökte ta otillåtna vägar genom Hormuz",
+    "n7.text":"Iranska Revolutionsgardets flotta säger att man stoppat och vänt tillbaka sex fartyg som försökte passera Hormuzsundet utanför den avsedda korridoren, och avlossade varningsskott, enligt iransk statlig tv.",
+    "n8.title":"Trump och Zelenskyj möts i Vita huset när krigen i Ukraina och Iran \"flyter samman\"",
+    "n8.text":"Ukrainas president Zelenskyj träffade president Trump i Washington medan senaten förberedde en omröstning om det nya Rysslandssanktionspaketet. Analytiker noterade att konflikterna Ryssland-Ukraina och USA-Iran i allt högre grad flätas samman, dagar efter Ukrainas attack mot fartyg i Kaspiska havet.",
+    "timeline.footnote":"Verkliga, daterade händelser, omskrivna med egna ord efter jämförelse av källor — aldrig kopierade. Detta är ingen direktuppdatering; innehållet uppdateras när nya händelser analyseras och verifieras.",
   }
 };
+
+const EURUSD = 1.145;
+const L_PER_GAL = 3.785411784;
+
+const fuelData = {
+  petrol:[
+    { code:'EU', nameKey:'country.EU', price:1.795, currency:'EUR', unit:'L' },
+    { code:'MT', nameKey:'country.MT', price:1.340, currency:'EUR', unit:'L' },
+    { code:'SE', nameKey:'country.SE', price:1.439, currency:'EUR', unit:'L' },
+    { code:'BG', nameKey:'country.BG', price:1.477, currency:'EUR', unit:'L' },
+    { code:'CY', nameKey:'country.CY', price:1.485, currency:'EUR', unit:'L' },
+    { code:'ES', nameKey:'country.ES', price:1.582, currency:'EUR', unit:'L' },
+    { code:'SI', nameKey:'country.SI', price:1.587, currency:'EUR', unit:'L' },
+    { code:'HR', nameKey:'country.HR', price:1.601, currency:'EUR', unit:'L' },
+    { code:'HU', nameKey:'country.HU', price:1.642, currency:'EUR', unit:'L' },
+    { code:'PL', nameKey:'country.PL', price:1.682, currency:'EUR', unit:'L' },
+    { code:'SK', nameKey:'country.SK', price:1.713, currency:'EUR', unit:'L' },
+    { code:'CZ', nameKey:'country.CZ', price:1.720, currency:'EUR', unit:'L' },
+    { code:'IE', nameKey:'country.IE', price:1.720, currency:'EUR', unit:'L' },
+    { code:'RO', nameKey:'country.RO', price:1.721, currency:'EUR', unit:'L' },
+    { code:'LU', nameKey:'country.LU', price:1.726, currency:'EUR', unit:'L' },
+    { code:'EE', nameKey:'country.EE', price:1.742, currency:'EUR', unit:'L' },
+    { code:'LT', nameKey:'country.LT', price:1.769, currency:'EUR', unit:'L' },
+    { code:'LV', nameKey:'country.LV', price:1.812, currency:'EUR', unit:'L' },
+    { code:'AT', nameKey:'country.AT', price:1.833, currency:'EUR', unit:'L' },
+    { code:'BE', nameKey:'country.BE', price:1.856, currency:'EUR', unit:'L' },
+    { code:'IT', nameKey:'country.IT', price:1.910, currency:'EUR', unit:'L' },
+    { code:'PT', nameKey:'country.PT', price:1.972, currency:'EUR', unit:'L' },
+    { code:'GR', nameKey:'country.GR', price:1.977, currency:'EUR', unit:'L' },
+    { code:'FR', nameKey:'country.FR', price:2.010, currency:'EUR', unit:'L' },
+    { code:'FI', nameKey:'country.FI', price:2.163, currency:'EUR', unit:'L' },
+    { code:'DE', nameKey:'country.DE', price:2.192, currency:'EUR', unit:'L' },
+    { code:'NL', nameKey:'country.NL', price:2.341, currency:'EUR', unit:'L' },
+    { code:'DK', nameKey:'country.DK', price:2.459, currency:'EUR', unit:'L' },
+    { code:'US', nameKey:'country.US', price:4.120, currency:'USD', unit:'gal' }
+  ],
+  diesel:[
+    { code:'EU', nameKey:'country.EU', price:1.838, currency:'EUR', unit:'L' },
+    { code:'MT', nameKey:'country.MT', price:1.210, currency:'EUR', unit:'L' },
+    { code:'SK', nameKey:'country.SK', price:1.668, currency:'EUR', unit:'L' },
+    { code:'HU', nameKey:'country.HU', price:1.687, currency:'EUR', unit:'L' },
+    { code:'IE', nameKey:'country.IE', price:1.695, currency:'EUR', unit:'L' },
+    { code:'CZ', nameKey:'country.CZ', price:1.707, currency:'EUR', unit:'L' },
+    { code:'SE', nameKey:'country.SE', price:1.707, currency:'EUR', unit:'L' },
+    { code:'PL', nameKey:'country.PL', price:1.725, currency:'EUR', unit:'L' },
+    { code:'EE', nameKey:'country.EE', price:1.757, currency:'EUR', unit:'L' },
+    { code:'BG', nameKey:'country.BG', price:1.578, currency:'EUR', unit:'L' },
+    { code:'CY', nameKey:'country.CY', price:1.595, currency:'EUR', unit:'L' },
+    { code:'ES', nameKey:'country.ES', price:1.622, currency:'EUR', unit:'L' },
+    { code:'SI', nameKey:'country.SI', price:1.690, currency:'EUR', unit:'L' },
+    { code:'HR', nameKey:'country.HR', price:1.721, currency:'EUR', unit:'L' },
+    { code:'LV', nameKey:'country.LV', price:1.798, currency:'EUR', unit:'L' },
+    { code:'LU', nameKey:'country.LU', price:1.804, currency:'EUR', unit:'L' },
+    { code:'PT', nameKey:'country.PT', price:1.960, currency:'EUR', unit:'L' },
+    { code:'GR', nameKey:'country.GR', price:1.950, currency:'EUR', unit:'L' },
+    { code:'RO', nameKey:'country.RO', price:1.888, currency:'EUR', unit:'L' },
+    { code:'LT', nameKey:'country.LT', price:1.927, currency:'EUR', unit:'L' },
+    { code:'AT', nameKey:'country.AT', price:1.931, currency:'EUR', unit:'L' },
+    { code:'IT', nameKey:'country.IT', price:2.038, currency:'EUR', unit:'L' },
+    { code:'BE', nameKey:'country.BE', price:2.060, currency:'EUR', unit:'L' },
+    { code:'FR', nameKey:'country.FR', price:2.066, currency:'EUR', unit:'L' },
+    { code:'DK', nameKey:'country.DK', price:2.183, currency:'EUR', unit:'L' },
+    { code:'FI', nameKey:'country.FI', price:2.196, currency:'EUR', unit:'L' },
+    { code:'DE', nameKey:'country.DE', price:2.158, currency:'EUR', unit:'L' },
+    { code:'NL', nameKey:'country.NL', price:2.310, currency:'EUR', unit:'L' },
+    { code:'US', nameKey:'country.US', price:5.130, currency:'USD', unit:'gal' }
+  ]
+};
+
+function convertPrice(item, targetCurrency){
+  let perLiterEUR;
+  if(item.currency === 'EUR'){ perLiterEUR = item.price; }
+  else { perLiterEUR = (item.price / L_PER_GAL) / EURUSD; }
+  if(targetCurrency === 'eur'){ return perLiterEUR; }
+  return perLiterEUR * EURUSD * L_PER_GAL;
+}
+
+let fuelChart;
+let currentResource = 'petrol';
+let currentCurrency = 'eur';
 
 function updateRelativeTimes(lang){
   try{
   const rtf = new Intl.RelativeTimeFormat(lang, { numeric:'auto' });
-  const now = new Date('2026-07-31T14:00:00Z');
+  const now = new Date();
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   const localeForDate = (lang && lang.length) ? lang : (navigator.language || 'en-GB');
   document.querySelectorAll('.t-time[data-ts]').forEach(el=>{
     const ts = new Date(el.getAttribute('data-ts'));
-    const diffH = Math.round((ts - now) / 3600000);
+    const diffMs = ts - now;
+    const diffMin = Math.round(diffMs / 60000);
+    const diffH = Math.round(diffMs / 3600000);
     let relText;
-    if(Math.abs(diffH) < 1){
-      relText = rtf.format(Math.round((ts - now)/60000), 'minute');
-    } else {
+    if(Math.abs(diffMin) < 60){
+      relText = rtf.format(diffMin, 'minute');
+    } else if(Math.abs(diffH) < 24){
       relText = rtf.format(diffH, 'hour');
+    } else {
+      const days = Math.trunc(diffH / 24);
+      const remHours = Math.abs(diffH % 24);
+      relText = rtf.format(days, 'day');
+      if(remHours > 0){ relText += ' ' + remHours + 'h'; }
     }
     let localLabel;
     try{
@@ -1481,6 +1918,30 @@ document.getElementById('langSelect').addEventListener('change', e=>{
   saveLang(e.target.value);
   try{ applyLang(e.target.value); }catch(err){ console.error('applyLang failed:', err); }
 });
+
+/* ---------- DEFAULT LANGUAGE: RESTORE SAVED CHOICE FIRST, RUNS BEFORE ANYTHING RISKY ---------- */
+(function initLang(){
+  const saved = loadSavedLang();
+  const supported = Object.keys(dict);
+  const startLang = (saved && supported.includes(saved)) ? saved : 'en';
+  const selectEl = document.getElementById('langSelect');
+  function forceSelection(){
+    Array.from(selectEl.options).forEach(o=>{ o.selected = (o.value === startLang); });
+    selectEl.value = startLang;
+  }
+  forceSelection();
+  try{ applyLang(startLang); }catch(err){ console.error('initial applyLang failed:', err); }
+  requestAnimationFrame(forceSelection);
+  setTimeout(forceSelection, 150);
+})();
+
+/* ---------- HERO VISIBILITY SAFETY NET (in case the entrance animation never fires) ---------- */
+setTimeout(()=>{
+  document.querySelectorAll('.eyebrow, .hero h1, .hero p, .sync-bar').forEach(el=>{
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  });
+}, 2000);
 
 /* ---------- SOURCES PANEL TOGGLE ---------- */
 const sourcesToggle = document.getElementById('sourcesToggle');
@@ -1571,86 +2032,6 @@ function renderFallbackBars(canvasId, labels, data, suffix, colors){
 /* Sources: European Commission Weekly Oil Bulletin via fuel-prices.eu (petrol/diesel, as of 27 Jul 2026);
    AAA national average via gasprices.aaa.com / finder.com (US, as of 30 Jul 2026);
    EUR/USD reference rate ≈ 1.145 (Yahoo Finance / Bloomberg, 29 Jul 2026). */
-const EURUSD = 1.145;
-const L_PER_GAL = 3.785411784;
-
-const fuelData = {
-  petrol:[
-    { code:'EU', nameKey:'country.EU', price:1.795, currency:'EUR', unit:'L' },
-    { code:'MT', nameKey:'country.MT', price:1.340, currency:'EUR', unit:'L' },
-    { code:'SE', nameKey:'country.SE', price:1.439, currency:'EUR', unit:'L' },
-    { code:'BG', nameKey:'country.BG', price:1.477, currency:'EUR', unit:'L' },
-    { code:'CY', nameKey:'country.CY', price:1.485, currency:'EUR', unit:'L' },
-    { code:'ES', nameKey:'country.ES', price:1.582, currency:'EUR', unit:'L' },
-    { code:'SI', nameKey:'country.SI', price:1.587, currency:'EUR', unit:'L' },
-    { code:'HR', nameKey:'country.HR', price:1.601, currency:'EUR', unit:'L' },
-    { code:'HU', nameKey:'country.HU', price:1.642, currency:'EUR', unit:'L' },
-    { code:'PL', nameKey:'country.PL', price:1.682, currency:'EUR', unit:'L' },
-    { code:'SK', nameKey:'country.SK', price:1.713, currency:'EUR', unit:'L' },
-    { code:'CZ', nameKey:'country.CZ', price:1.720, currency:'EUR', unit:'L' },
-    { code:'IE', nameKey:'country.IE', price:1.720, currency:'EUR', unit:'L' },
-    { code:'RO', nameKey:'country.RO', price:1.721, currency:'EUR', unit:'L' },
-    { code:'LU', nameKey:'country.LU', price:1.726, currency:'EUR', unit:'L' },
-    { code:'EE', nameKey:'country.EE', price:1.742, currency:'EUR', unit:'L' },
-    { code:'LT', nameKey:'country.LT', price:1.769, currency:'EUR', unit:'L' },
-    { code:'LV', nameKey:'country.LV', price:1.812, currency:'EUR', unit:'L' },
-    { code:'AT', nameKey:'country.AT', price:1.833, currency:'EUR', unit:'L' },
-    { code:'BE', nameKey:'country.BE', price:1.856, currency:'EUR', unit:'L' },
-    { code:'IT', nameKey:'country.IT', price:1.910, currency:'EUR', unit:'L' },
-    { code:'PT', nameKey:'country.PT', price:1.972, currency:'EUR', unit:'L' },
-    { code:'GR', nameKey:'country.GR', price:1.977, currency:'EUR', unit:'L' },
-    { code:'FR', nameKey:'country.FR', price:2.010, currency:'EUR', unit:'L' },
-    { code:'FI', nameKey:'country.FI', price:2.163, currency:'EUR', unit:'L' },
-    { code:'DE', nameKey:'country.DE', price:2.192, currency:'EUR', unit:'L' },
-    { code:'NL', nameKey:'country.NL', price:2.341, currency:'EUR', unit:'L' },
-    { code:'DK', nameKey:'country.DK', price:2.459, currency:'EUR', unit:'L' },
-    { code:'US', nameKey:'country.US', price:4.120, currency:'USD', unit:'gal' }
-  ],
-  diesel:[
-    { code:'EU', nameKey:'country.EU', price:1.838, currency:'EUR', unit:'L' },
-    { code:'MT', nameKey:'country.MT', price:1.210, currency:'EUR', unit:'L' },
-    { code:'SK', nameKey:'country.SK', price:1.668, currency:'EUR', unit:'L' },
-    { code:'HU', nameKey:'country.HU', price:1.687, currency:'EUR', unit:'L' },
-    { code:'IE', nameKey:'country.IE', price:1.695, currency:'EUR', unit:'L' },
-    { code:'CZ', nameKey:'country.CZ', price:1.707, currency:'EUR', unit:'L' },
-    { code:'SE', nameKey:'country.SE', price:1.707, currency:'EUR', unit:'L' },
-    { code:'PL', nameKey:'country.PL', price:1.725, currency:'EUR', unit:'L' },
-    { code:'EE', nameKey:'country.EE', price:1.757, currency:'EUR', unit:'L' },
-    { code:'BG', nameKey:'country.BG', price:1.578, currency:'EUR', unit:'L' },
-    { code:'CY', nameKey:'country.CY', price:1.595, currency:'EUR', unit:'L' },
-    { code:'ES', nameKey:'country.ES', price:1.622, currency:'EUR', unit:'L' },
-    { code:'SI', nameKey:'country.SI', price:1.690, currency:'EUR', unit:'L' },
-    { code:'HR', nameKey:'country.HR', price:1.721, currency:'EUR', unit:'L' },
-    { code:'LV', nameKey:'country.LV', price:1.798, currency:'EUR', unit:'L' },
-    { code:'LU', nameKey:'country.LU', price:1.804, currency:'EUR', unit:'L' },
-    { code:'PT', nameKey:'country.PT', price:1.960, currency:'EUR', unit:'L' },
-    { code:'GR', nameKey:'country.GR', price:1.950, currency:'EUR', unit:'L' },
-    { code:'RO', nameKey:'country.RO', price:1.888, currency:'EUR', unit:'L' },
-    { code:'LT', nameKey:'country.LT', price:1.927, currency:'EUR', unit:'L' },
-    { code:'AT', nameKey:'country.AT', price:1.931, currency:'EUR', unit:'L' },
-    { code:'IT', nameKey:'country.IT', price:2.038, currency:'EUR', unit:'L' },
-    { code:'BE', nameKey:'country.BE', price:2.060, currency:'EUR', unit:'L' },
-    { code:'FR', nameKey:'country.FR', price:2.066, currency:'EUR', unit:'L' },
-    { code:'DK', nameKey:'country.DK', price:2.183, currency:'EUR', unit:'L' },
-    { code:'FI', nameKey:'country.FI', price:2.196, currency:'EUR', unit:'L' },
-    { code:'DE', nameKey:'country.DE', price:2.158, currency:'EUR', unit:'L' },
-    { code:'NL', nameKey:'country.NL', price:2.310, currency:'EUR', unit:'L' },
-    { code:'US', nameKey:'country.US', price:5.130, currency:'USD', unit:'gal' }
-  ]
-};
-
-function convertPrice(item, targetCurrency){
-  let perLiterEUR;
-  if(item.currency === 'EUR'){ perLiterEUR = item.price; }
-  else { perLiterEUR = (item.price / L_PER_GAL) / EURUSD; }
-  if(targetCurrency === 'eur'){ return perLiterEUR; }
-  return perLiterEUR * EURUSD * L_PER_GAL;
-}
-
-let fuelChart;
-let currentResource = 'petrol';
-let currentCurrency = 'eur';
-
 function updateChart(){
   const lang = document.getElementById('langSelect').value;
   const rows = fuelData[currentResource];
@@ -1890,22 +2271,6 @@ function setFaviconHref(url){
   }
   setTimeout(draw, 400);
   setTimeout(draw, 1200);
-})();
-
-/* ---------- DEFAULT LANGUAGE: ENGLISH, UNLESS THE VISITOR ALREADY CHOSE ONE ---------- */
-(function initLang(){
-  const saved = loadSavedLang();
-  const supported = Object.keys(dict);
-  const startLang = (saved && supported.includes(saved)) ? saved : 'en';
-  const selectEl = document.getElementById('langSelect');
-  function forceSelection(){
-    Array.from(selectEl.options).forEach(o=>{ o.selected = (o.value === startLang); });
-    selectEl.value = startLang;
-  }
-  forceSelection();
-  applyLang(startLang);
-  requestAnimationFrame(forceSelection);
-  setTimeout(forceSelection, 150);
 })();
 </script>
 </body>
