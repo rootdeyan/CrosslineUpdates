@@ -245,7 +245,7 @@ h1 em{ font-style:italic; color:var(--amber-soft); }
 .tz-note i{ color:var(--steel); }
 
 /* ---------- TIMELINE ---------- */
-.timeline-wrap{ position:relative; padding-left:36px; }
+.timeline-wrap{ position:relative; --tl-pad:36px; padding-left:var(--tl-pad); }
 .timeline-wrap::before{
   content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--line);
 }
@@ -256,11 +256,12 @@ h1 em{ font-style:italic; color:var(--amber-soft); }
 .t-item{
   position:relative; padding-bottom:44px; opacity:0.32; transform:translateY(10px);
   transition: opacity .5s ease, transform .5s ease;
+  max-width:100%; overflow-wrap:break-word;
 }
 .t-item.in-view{ opacity:1; transform:translateY(0); }
 .t-item:last-child{ padding-bottom:0; }
 .t-node{
-  position:absolute; left:-36px; top:4px; width:12px; height:12px; border-radius:50%;
+  position:absolute; left:calc(-1 * var(--tl-pad)); top:4px; width:12px; height:12px; border-radius:50%;
   background:var(--bg-2); border:2px solid var(--steel); transition: all .4s ease;
 }
 .t-item.in-view .t-node{ border-color:var(--amber); background:var(--amber); box-shadow:0 0 0 5px rgba(201,138,62,0.16); }
@@ -304,6 +305,8 @@ h1 em{ font-style:italic; color:var(--amber-soft); }
 }
 .toggle-group button.active{ background:var(--amber); color:#1a1305; font-weight:600; }
 .chart-canvas-box{ position:relative; height:340px; }
+.chart-canvas-inner{ height:100%; min-width:100%; }
+#fuelChart-scroll{ overflow-x:visible; }
 .fallback-chart{ height:100%; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-right:6px; }
 .fb-row{ display:grid; grid-template-columns:100px 1fr 64px; align-items:center; gap:10px; }
 .fb-label{ font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -341,11 +344,56 @@ footer .fmark{ font-family:var(--font-display); font-size:1.1rem; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 720px){
-  .header-inner{ flex-direction:column; align-items:flex-start; }
-  .hero{ padding:70px 20px 44px; }
-  .method{ margin-bottom:56px; }
-  .chart-controls{ flex-direction:column; align-items:flex-start; }
-  .timeline-wrap{ padding-left:30px; }
+  .header-inner{ flex-direction:column; align-items:stretch; padding:14px 16px; gap:12px; }
+  .brand{ font-size:1.2rem; flex-wrap:wrap; row-gap:2px; }
+  .brand .byline{ align-self:center; margin-bottom:0; }
+  .header-controls{ flex-direction:column; align-items:stretch; gap:10px; }
+  .filters{ width:100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:2px; }
+  .chip{ flex:0 0 auto; white-space:nowrap; }
+  .select-shell{ width:100%; }
+  select.theme-select{ width:100%; }
+  #langSelect.theme-select{ min-width:0; }
+
+  .hero{ padding:56px 18px 40px; }
+  h1{ font-size:1.85rem; max-width:100%; }
+  .hero p{ max-width:100%; }
+
+  .method{ margin-bottom:56px; grid-template-columns:1fr; }
+  .sources-panel{ padding:0 18px; }
+  .sources-toggle span{ font-size:0.72rem; }
+
+  .section{ padding:16px 18px 60px; }
+  .section-head h2{ font-size:1.4rem; }
+
+  .timeline-wrap{ --tl-pad:26px; padding-left:var(--tl-pad); }
+  .t-card{ padding:14px 14px; }
+  .t-card h3{ font-size:0.95rem; }
+  .t-meta{ row-gap:6px; }
+
+  .chart-panel{ padding:16px; }
+  .chart-controls{ flex-direction:column; align-items:stretch; gap:12px; }
+  .toggle-group{ width:100%; }
+  .toggle-group button{ flex:1; padding:9px 8px; font-size:0.68rem; }
+  .chart-panel-title{ font-size:0.66rem; }
+  .chart-canvas-box{ height:240px; }
+  #fuelChart-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  #fuelChart-scroll .chart-canvas-inner{ min-width:640px; }
+  .chart-legend-note{ font-size:0.68rem; line-height:1.5; }
+
+  .stat-strip{ grid-template-columns:1fr; }
+  .stat-value{ font-size:1.4rem; }
+
+  .fb-row{ grid-template-columns:74px 1fr 52px; gap:6px; }
+  .fb-label{ font-size:0.62rem; }
+  .fb-value{ font-size:0.64rem; }
+
+  footer{ padding:32px 18px 48px; }
+  .footer-inner{ flex-direction:column; gap:12px; }
+}
+@media (max-width: 420px){
+  .brand{ font-size:1.05rem; }
+  h1{ font-size:1.55rem; }
+  .chart-canvas-box{ height:210px; }
 }
 @media (prefers-reduced-motion: reduce){
   *{ animation:none !important; transition:none !important; }
@@ -597,7 +645,7 @@ footer .fmark{ font-family:var(--font-display); font-size:1.1rem; }
         </div>
       </div>
     </div>
-    <div class="chart-canvas-box"><canvas id="fuelChart"></canvas></div>
+    <div class="chart-canvas-box" id="fuelChart-scroll"><div class="chart-canvas-inner"><canvas id="fuelChart"></canvas></div></div>
     <div class="chart-legend-note"><i class="fa-solid fa-circle-check" style="color:#7fbf7f"></i> <span id="chartSourceNote" data-i18n="chart.note">Real data — European Commission Weekly Oil Bulletin (27 Jul 2026) and AAA (30 Jul 2026). EUR/USD ≈ 1.145 (29 Jul 2026).</span></div>
   </div>
 
@@ -686,7 +734,7 @@ const dict = {
     "panel.inflation.trend":"Inflazione Eurozona — energia vs alimentari, mese per mese",
     "panel.inflation.note":"Dati reali — Eurostat HICP, variazione % annua. Confermati solo mag–giu 2026 finora; i mesi precedenti richiedono il passaggio di ricerca completo.",
     "panel.country":"Inflazione headline per paese — giugno 2026",
-    "panel.country.note":"Dati reali — HICP headline, variazione % annua, giugno 2026 (Eurostat via Trading Economics). Confermati solo questi 3 paesi finora.",
+    "panel.country.note":"Dati reali — HICP headline, variazione % annua, giugno 2026 (Eurostat, comunicato ufficiale del 17 lug 2026, e Trading Economics). 11 dei 27 paesi UE.",
     "panel.us":"Benzina USA — media annua, 2020–2026",
     "panel.us.note":"2022–2024 e 2026 (da inizio anno) confermati direttamente da EIA/AAA. 2020–2021 derivati dalle variazioni % annue riportate da EIA.",
     "tz.note":"Orari mostrati nel tuo fuso orario locale rilevato:",
@@ -746,7 +794,7 @@ const dict = {
     "panel.inflation.trend":"Eurozone inflation — energy vs food, month by month",
     "panel.inflation.note":"Real data — Eurostat HICP, annual % change. Only May–Jun 2026 confirmed so far; earlier months need the full research pass.",
     "panel.country":"Headline inflation by country — June 2026",
-    "panel.country.note":"Real data — headline HICP, annual % change, June 2026 (Eurostat via Trading Economics). Only these 3 countries confirmed so far.",
+    "panel.country.note":"Real data — headline HICP, annual % change, June 2026 (Eurostat official release, 17 Jul 2026, and Trading Economics). 11 of 27 EU states.",
     "panel.us":"US regular gasoline — annual average, 2020–2026",
     "panel.us.note":"2022–2024 and 2026 (year-to-date) confirmed directly from EIA/AAA. 2020–2021 derived from EIA's reported year-over-year % changes.",
     "tz.note":"Times shown in your detected local timezone:",
@@ -798,7 +846,23 @@ const dict = {
     "chart.month":"Mois par mois","chart.year":"Année par année",
     "chart.note":"Données d'exemple à but démonstratif — pas des prix réels.",
     "country.IT":"Italie","country.DE":"Allemagne","country.FR":"France","country.ES":"Espagne","country.UA":"Ukraine","country.US":"États-Unis",
-    "footer.text":"Démo de design. Contenus, sources et prix affichés sont des espaces réservés : la version finale portera des sources réelles, vérifiables et datées."
+    "footer.text":"En développement actif vers la version définitive. Les actualités sont réécrites et vérifiées en comparant plusieurs sources réelles, avec date et heure exactes ; le graphique couvre des données réelles pour la plupart des pays de l'UE et les USA.",
+    "n1.title":"Des frappes russes tuent au moins 8 personnes en Ukraine, jusqu'à Lviv",
+    "n1.text":"Des frappes aériennes ont touché plusieurs régions ukrainiennes pendant la nuit, s'étendant à l'ouest jusqu'à Lviv et forçant la Pologne voisine à faire décoller des chasseurs. L'attaque survient un jour après que le président Zelensky a averti qu'une frappe « massive » était probable. Le président français Macron a condamné à la fois les frappes et la violation signalée de l'espace aérien polonais.",
+    "n2.title":"L'Ukraine frappe un navire iranien en mer Caspienne ; les deux parties ont ensuite cherché à apaiser la situation",
+    "n2.text":"Les forces ukrainiennes ont frappé un navire commercial en mer Caspienne, tuant un membre d'équipage. Le gouvernement iranien a d'abord qualifié l'attaque d'« hostile et criminelle », mais son ministre des Affaires étrangères a ensuite déclaré que son homologue ukrainien l'avait assuré que la frappe n'était pas intentionnelle. Par ailleurs, Kyiv affirme que des frappes russes sur un supermarché ont tué six personnes, dont un enfant, tandis que Moscou affirme que des frappes ukrainiennes ont tué quatre personnes sur son territoire.",
+    "n3.title":"Les États-Unis reprennent leurs frappes directes sur l'Iran ; Téhéran affirme qu'un immeuble résidentiel a été touché à Qeshm",
+    "n3.text":"Après ses frappes contre des groupes soutenus par l'Iran en Irak, les États-Unis ont frappé pendant la nuit des sites dans les provinces iraniennes du Hormozgan, du Khuzestan et du Bouchehr. Le Commandement central américain affirme avoir touché des dizaines de cibles des Gardiens de la révolution. Les autorités iraniennes affirment qu'un immeuble résidentiel de l'île de Qeshm, dans le détroit d'Ormuz, a également été touché, faisant trois morts selon elles ; les États-Unis n'avaient pas commenté cette allégation au moment de la publication. La participation antérieure de l'Arabie saoudite aux frappes en Irak a marqué sa première implication directe dans le conflit.",
+    "n3.flag":"ALLÉGATION DE VICTIMES CIVILES : UNIQUEMENT LES AUTORITÉS IRANIENNES, NON CONFIRMÉE DE MANIÈRE INDÉPENDANTE",
+    "n4.title":"Le Sénat américain doit voter un nouveau train de sanctions contre la Russie",
+    "n4.text":"Un projet de loi de sanctions révisé visant le président Poutine, de hauts responsables russes, ainsi que des institutions financières et énergétiques, doit être soumis au vote du Sénat, quelques jours après l'attaque ukrainienne contre un navire iranien en mer Caspienne qui a encore accru les tensions.",
+    "n5.title":"Les États-Unis et l'Arabie saoudite frappent des groupes soutenus par l'Iran en Irak",
+    "n5.text":"Washington et Riyad ont mené des frappes conjointes contre des milices proches de l'Iran en Irak, qu'ils accusent d'attaques de drones contre des installations pétrolières saoudiennes. Les États-Unis affirment avoir intercepté des missiles tirés contre leurs troupes dans la région ; l'Iran a averti qu'être tenu pour responsable des frappes en Irak constituerait une erreur de calcul grave.",
+    "n6.title":"Trump et Netanyahou tiennent des entretiens « amicaux » tandis que Téhéran maintient son approche de contrôle sur le détroit d'Ormuz",
+    "n6.text":"Le gouvernement iranien a réaffirmé son intention de continuer à restreindre les routes maritimes dans le détroit d'Ormuz, tandis que le président américain Trump et le premier ministre israélien Netanyahou tenaient des entretiens que les deux parties ont qualifiés de cordiaux, sans annonce publique de percée.",
+    "n7.title":"La marine iranienne repousse six navires tentant des routes non autorisées dans le détroit d'Ormuz",
+    "n7.text":"La marine des Gardiens de la révolution iraniens affirme avoir arrêté et repoussé six navires qui tentaient de transiter par le détroit d'Ormuz en dehors du corridor désigné, tirant des coups de semonce, selon la télévision d'État iranienne.",
+    "timeline.footnote":"Événements réels et datés, réécrits avec nos propres mots après comparaison des sources — jamais copiés-collés. Pas de mise à jour en direct ; le contenu est actualisé lorsque de nouveaux développements sont analysés et vérifiés.",
   },
   de:{
     "filter.all":"Alle","filter.ua":"Ukraine · Russland","filter.me":"USA · Israel · Iran",
@@ -822,7 +886,23 @@ const dict = {
     "chart.month":"Monat für Monat","chart.year":"Jahr für Jahr",
     "chart.note":"Beispieldaten zu Demozwecken — keine echten Preise.",
     "country.IT":"Italien","country.DE":"Deutschland","country.FR":"Frankreich","country.ES":"Spanien","country.UA":"Ukraine","country.US":"USA",
-    "footer.text":"Design-Demo. Gezeigte Inhalte, Quellen und Preise sind Platzhalter: Die finale Version enthält echte, überprüfbare und datierte Quellen."
+    "footer.text":"In aktiver Entwicklung zur endgültigen Version. Nachrichten werden durch Vergleich mehrerer echter Quellen umgeschrieben und verifiziert, mit genauem Datum und Uhrzeit; das Diagramm deckt echte Daten für die meisten EU-Länder plus die USA ab.",
+    "n1.title":"Russische Angriffe töten mindestens 8 Menschen in der Ukraine, reichen bis Lwiw",
+    "n1.text":"Luftangriffe trafen in der Nacht mehrere ukrainische Regionen und reichten westlich bis Lwiw, wodurch das benachbarte Polen Kampfjets aufsteigen ließ. Der Angriff erfolgte einen Tag, nachdem Präsident Selenskyj vor einem wahrscheinlichen „massiven\" Angriff gewarnt hatte. Der französische Präsident Macron verurteilte sowohl die Angriffe als auch die gemeldete Verletzung des polnischen Luftraums.",
+    "n2.title":"Ukraine greift iranisches Schiff im Kaspischen Meer an; beide Seiten bemühten sich später um Deeskalation",
+    "n2.text":"Ukrainische Streitkräfte griffen ein Handelsschiff im Kaspischen Meer an und töteten ein Besatzungsmitglied. Die iranische Regierung bezeichnete den Angriff zunächst als „feindselig und kriminell\", doch ihr Außenminister sagte später, sein ukrainischer Amtskollege habe ihm versichert, der Angriff sei nicht beabsichtigt gewesen. Kyjiw zufolge töteten russische Angriffe auf einen Supermarkt separat sechs Menschen, darunter ein Kind, während Moskau erklärt, ukrainische Angriffe hätten vier Menschen auf russischer Seite getötet.",
+    "n3.title":"USA nehmen direkte Angriffe auf Iran wieder auf; Teheran meldet getroffenes Wohngebäude auf Qeschm",
+    "n3.text":"Nach Angriffen auf iranisch unterstützte Gruppen im Irak griffen die USA über Nacht Ziele in den iranischen Provinzen Hormosgan, Chuzestan und Buschehr an. Das US-Zentralkommando erklärte, Dutzende Ziele der Revolutionsgarden getroffen zu haben. Iranische Behörden erklärten, auch ein Wohngebäude auf der Insel Qeschm in der Straße von Hormus sei getroffen worden, mit angeblich drei Toten; die USA hatten sich zu diesem Zeitpunkt nicht dazu geäußert. Saudi-Arabiens frühere Beteiligung an den Angriffen im Irak markierte sein erstes direktes Eingreifen in den Konflikt.",
+    "n3.flag":"BEHAUPTETE ZIVILE OPFER: NUR IRANISCHE BEHÖRDEN, NICHT UNABHÄNGIG BESTÄTIGT",
+    "n4.title":"US-Senat vor Abstimmung über neues Russland-Sanktionspaket",
+    "n4.text":"Ein überarbeitetes Sanktionsgesetz gegen Präsident Putin, hochrangige russische Beamte sowie Finanz- und Energieinstitutionen steht vor der Abstimmung im Senat, Tage nach dem ukrainischen Angriff auf ein iranisches Schiff im Kaspischen Meer, der die Spannungen weiter verschärfte.",
+    "n5.title":"USA und Saudi-Arabien greifen iranisch unterstützte Gruppen im Irak an",
+    "n5.text":"Washington und Riad führten gemeinsame Angriffe gegen dem Iran nahestehende Milizen im Irak durch, die sie für Drohnenangriffe auf saudische Ölanlagen verantwortlich machen. Die USA erklären, separat Raketen abgefangen zu haben, die auf ihre Truppen in der Region abgefeuert wurden; der Iran warnte, eine Verantwortlichmachung dafür wäre ein schwerwiegender Fehler.",
+    "n6.title":"Trump und Netanjahu führen „freundliche\" Gespräche, während Teheran an seinem Kontrollansatz für Hormus festhält",
+    "n6.text":"Die iranische Regierung bekräftigte ihre Absicht, die Schifffahrtsrouten durch die Straße von Hormus weiter einzuschränken, während US-Präsident Trump und Israels Premierminister Netanjahu Gespräche führten, die beide Seiten als herzlich bezeichneten, ohne öffentlich einen Durchbruch zu verkünden.",
+    "n7.title":"Irans Marine weist sechs Schiffe bei unautorisierten Hormus-Routen ab",
+    "n7.text":"Die Marine der iranischen Revolutionsgarden erklärte, sechs Schiffe gestoppt und abgewiesen zu haben, die versuchten, außerhalb des vorgesehenen Korridors durch die Straße von Hormus zu fahren, wobei Warnschüsse abgegeben wurden, so das iranische Staatsfernsehen.",
+    "timeline.footnote":"Echte, datierte Ereignisse, in eigenen Worten nach Quellenvergleich neu geschrieben — nie kopiert. Keine Live-Aktualisierung; Inhalte werden aktualisiert, wenn neue Entwicklungen analysiert und verifiziert werden.",
   },
   es:{
     "filter.all":"Todos","filter.ua":"Ucrania · Rusia","filter.me":"EE.UU. · Israel · Irán",
@@ -846,7 +926,23 @@ const dict = {
     "chart.month":"Mes a mes","chart.year":"Año a año",
     "chart.note":"Datos de ejemplo con fines demostrativos — no son precios reales.",
     "country.IT":"Italia","country.DE":"Alemania","country.FR":"Francia","country.ES":"España","country.UA":"Ucrania","country.US":"Estados Unidos",
-    "footer.text":"Demo de diseño. Contenidos, fuentes y precios mostrados son marcadores de posición: la versión final incluirá fuentes reales, verificables y fechadas."
+    "footer.text":"En desarrollo activo hacia la versión definitiva. Las noticias se reescriben y verifican comparando varias fuentes reales, con fecha y hora exactas; el gráfico cubre datos reales para la mayoría de los países de la UE y EE.UU.",
+    "n1.title":"Ataques rusos matan al menos a 8 personas en Ucrania y llegan hasta Leópolis",
+    "n1.text":"Ataques aéreos alcanzaron varias regiones ucranianas durante la noche, extendiéndose hacia el oeste hasta Leópolis (Lviv) y obligando a la vecina Polonia a hacer despegar cazas. El ataque se produjo un día después de que el presidente Zelenski advirtiera que era probable un ataque \"masivo\". El presidente francés Macron condenó tanto los ataques como la presunta violación del espacio aéreo polaco.",
+    "n2.title":"Ucrania ataca un buque iraní en el mar Caspio; ambas partes buscaron después rebajar la tensión",
+    "n2.text":"Fuerzas ucranianas atacaron un buque comercial en el mar Caspio, matando a un tripulante. El gobierno iraní calificó inicialmente el ataque de \"hostil y criminal\", pero su ministro de Exteriores dijo después que su homólogo ucraniano le había asegurado que el ataque no fue intencionado. Por separado, Kyiv afirma que ataques rusos contra un supermercado mataron a seis personas, incluido un niño, mientras que Moscú sostiene que ataques ucranianos mataron a cuatro personas en su territorio.",
+    "n3.title":"EE.UU. reanuda ataques directos contra Irán; Teherán afirma que un edificio residencial fue alcanzado en Qeshm",
+    "n3.text":"Tras sus ataques contra grupos respaldados por Irán en Irak, EE.UU. atacó durante la noche objetivos en las provincias iraníes de Ormuz (Hormozgan), Juzestán y Buchehr. El Mando Central de EE.UU. afirmó haber alcanzado decenas de objetivos de la Guardia Revolucionaria. Las autoridades iraníes afirman que también fue alcanzado un edificio residencial en la isla de Qeshm, en el estrecho de Ormuz, con tres muertos según Teherán; EE.UU. no había comentado esa afirmación concreta al momento de esta publicación. La anterior participación de Arabia Saudí en los ataques en Irak marcó su primera intervención directa en el conflicto.",
+    "n3.flag":"DENUNCIA DE VÍCTIMAS CIVILES: SOLO SEGÚN AUTORIDADES IRANÍES, NO CONFIRMADA DE FORMA INDEPENDIENTE",
+    "n4.title":"El Senado de EE.UU. se dispone a votar un nuevo paquete de sanciones contra Rusia",
+    "n4.text":"Un proyecto de ley de sanciones revisado dirigido contra el presidente Putin, altos funcionarios rusos e instituciones financieras y energéticas se dirige a una votación en el Senado, días después de que el ataque ucraniano a un buque iraní en el mar Caspio elevara aún más la tensión.",
+    "n5.title":"EE.UU. y Arabia Saudí atacan a grupos respaldados por Irán en Irak",
+    "n5.text":"Washington y Riad llevaron a cabo ataques conjuntos contra milicias afines a Irán en Irak, a las que culpan de ataques con drones contra instalaciones petroleras saudíes. EE.UU. afirma haber interceptado además misiles disparados contra sus tropas en la región; Irán advirtió que responsabilizarlo de los ataques en Irak sería un grave error de cálculo.",
+    "n6.title":"Trump y Netanyahu mantienen conversaciones \"amistosas\" mientras Teherán mantiene su enfoque de control sobre Ormuz",
+    "n6.text":"El gobierno iraní reiteró su intención de seguir restringiendo las rutas de navegación por el estrecho de Ormuz, mientras el presidente de EE.UU., Trump, y el primer ministro israelí, Netanyahu, mantenían conversaciones que ambas partes calificaron de cordiales, sin anunciar públicamente ningún avance.",
+    "n7.title":"La marina iraní hace retroceder a seis buques que intentaban rutas no autorizadas por Ormuz",
+    "n7.text":"La marina de la Guardia Revolucionaria iraní afirmó haber detenido y hecho retroceder a seis buques que intentaban transitar por el estrecho de Ormuz fuera del corredor designado, disparando tiros de advertencia, según la televisión estatal iraní.",
+    "timeline.footnote":"Eventos reales y fechados, reescritos con nuestras propias palabras tras comparar fuentes — nunca copiados y pegados. No es una actualización en vivo; el contenido se actualiza cuando se analizan y verifican nuevos desarrollos.",
   },
   pt:{
     "filter.all":"Todos","filter.ua":"Ucrânia · Rússia","filter.me":"EUA · Israel · Irão",
@@ -1649,12 +1745,12 @@ if(typeof Chart === 'undefined') throw new Error('Chart.js not loaded');
 new Chart(document.getElementById('countryInflationChart').getContext('2d'), {
   type:'line',
   data:{
-    labels:['Germany','France','Italy'],
+    labels:['Sweden','Czechia','Denmark','France','Germany','Italy','Netherlands','Spain','Bulgaria','Lithuania','Romania'],
     datasets:[{
       label:'%', labelSuffix:'%',
-      data:[2.4, 2.0, 3.1],
+      data:[1.0, 1.1, 1.8, 2.0, 2.4, 3.1, 3.4, 3.6, 5.2, 5.4, 9.2],
       borderColor:'#c98a3e', backgroundColor:'rgba(201,138,62,0.18)',
-      pointBackgroundColor:['#c98a3e','#5c7c99','#b5544a'], pointBorderColor:'#10131a',
+      pointBackgroundColor:'#c98a3e', pointBorderColor:'#10131a',
       pointRadius:6, pointHoverRadius:8, borderWidth:2.5, tension:0.25, fill:true
     }]
   },
@@ -1666,14 +1762,14 @@ new Chart(document.getElementById('countryInflationChart').getContext('2d'), {
       tooltip:{ backgroundColor:'#161b24', borderColor:'#c98a3e', borderWidth:1, titleColor:'#e0ac63', bodyColor:'#e7e2d6', padding:10, callbacks:{ label:(c)=> c.parsed.y+'%' } }
     },
     scales:{
-      x:{ grid:{ display:false }, ticks:{ color:'#9aa2ad', font:{ family:'ui-monospace, monospace', size:11 } } },
+      x:{ grid:{ display:false }, ticks:{ color:'#9aa2ad', font:{ family:'ui-monospace, monospace', size:10 }, maxRotation:60, minRotation:60 } },
       y:{ grid:{ color:'rgba(231,226,214,0.08)' }, ticks:{ color:'#9aa2ad', callback:v=>v+'%', font:{ family:'ui-monospace, monospace', size:10 } } }
     }
   }
 });
 }catch(e){
   console.error('Country inflation chart failed to render:', e);
-  renderFallbackBars('countryInflationChart', ['Germany','France','Italy'], [2.4,2.0,3.1], '%', ['#c98a3e','#5c7c99','#b5544a']);
+  renderFallbackBars('countryInflationChart', ['Sweden','Czechia','Denmark','France','Germany','Italy','Netherlands','Spain','Bulgaria','Lithuania','Romania'], [1.0,1.1,1.8,2.0,2.4,3.1,3.4,3.6,5.2,5.4,9.2], '%', ['#c98a3e']);
 }
 
 /* ---------- US GASOLINE — ANNUAL AVERAGE, 2020–2026 (REAL + LABELED DERIVED) ---------- */
